@@ -1,0 +1,46 @@
+/* PGR-WORKSPACE v3.29 — phone app: chat */
+
+/* ---- the message box is ALWAYS at the bottom: full-height chat while a conversation is open (.m-app.x-mode).
+   --vvh = visualViewport height (set in mobile.js), so the box sits right above the keyboard, and at the very bottom otherwise. */
+.m-app.x-mode { height: 100vh; height: var(--vvh, 100dvh); min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.m-app.x-mode > .m-top, .m-app.x-mode > .m-offline { flex: none; position: relative; top: 0; }
+.m-app.x-mode .m-main { flex: 1; min-height: 0; width: 100%; max-width: 760px; display: flex; flex-direction: column; padding: 0 var(--m-gut); }
+.m-app.x-mode .m-main > .x-buzz-banner { flex: none; margin: 6px 0; }
+.m-app.x-mode .x-chat { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0; }
+.m-app.x-mode .x-head { flex: none; margin: 0; padding: 6px 0 4px; }
+.m-app.x-mode .x-msgs { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 4px 2px 10px; }
+.m-app.x-mode .x-foot { position: static; flex: none; max-width: none; margin: 0 calc(-1 * var(--m-gut)); padding: 8px var(--m-gut) calc(8px + env(safe-area-inset-bottom, 0px));
+  background: rgba(255,255,255,.97); border-top: 1px solid var(--m-line, #e3e8ee); }
+.m-app.x-mode .x-foot .x-actions { max-height: 40vh; overflow-y: auto; }
+.m-app.x-mode .x-compose { position: static; padding: 0; margin: 0; background: none; }
+.x-compose textarea { box-sizing: border-box; height: 46px; min-height: 46px; max-height: 132px; line-height: 1.4; overflow-y: auto; font-size: 16px; min-width: 0; }
+.x-send { width: 46px; min-width: 46px; height: 46px; padding: 0; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.x-send svg { width: 20px; height: 20px; margin-left: -2px; }
+.x-send:disabled { opacity: .45; }
+
+/* ---- pinned strip */
+.mx-pins { flex: none; margin: 0 0 4px; }
+.mx-pins-bar { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 44px; padding: 6px 12px; border: 1px solid #f0d27a; border-radius: 12px; background: #fff8e1; color: var(--m-ink, #1d2733); font: inherit; font-size: 13.5px; text-align: left; }
+.mx-pins-bar span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--m-sub); }
+.mx-pins-list { display: grid; margin-top: 4px; background: var(--m-card, #fff); border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.12); max-height: 35vh; overflow-y: auto; }
+.mx-pins-list button { min-height: 44px; padding: 8px 12px; border: 0; border-bottom: 1px solid #eef1f4; background: none; font: inherit; font-size: 13.5px; text-align: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mx-pin-ic { font-size: 12px; }
+
+/* ---- reply quote (tap = jump to the original) and swipe-to-reply */
+.mx-quote { display: block; border-top: 0; border-right: 0; border-bottom: 0; font: inherit; font-size: 12px; text-align: left; cursor: pointer; min-height: 28px; }
+.x-msg.mine .mx-quote { align-self: flex-end; }
+.x-bubble { transition: transform .12s ease-out; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.mx-replying-t { min-width: 0; overflow: hidden; overflow-wrap: anywhere; }
+.x-msg.og-flash .x-bubble, .x-msg.og-flash { box-shadow: 0 0 0 3px #f5b400; }
+
+/* ---- group read receipts */
+.mx-seen { border: 0; background: none; padding: 4px 2px; font: inherit; font-size: 11px; color: #24457F; text-decoration: underline; min-height: 28px; }
+.mx-seen-bg { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.35); display: flex; align-items: flex-end; justify-content: center; }
+.mx-seen-sheet { width: 100%; max-width: 560px; max-height: 70vh; overflow-y: auto; box-sizing: border-box; background: var(--m-card, #fff); border-radius: 18px 18px 0 0; padding: 16px var(--m-gut, 16px) calc(16px + env(safe-area-inset-bottom, 0px)); }
+.mx-seen-sheet h3 { margin: 0 0 8px; font-size: 17px; }
+.mx-seen-sheet h4 { margin: 12px 0 4px; font-size: 13px; color: var(--m-sub); }
+.mx-seen-row { padding: 9px 0; border-bottom: 1px solid #eef1f4; font-size: 15px; }
+.mx-seen-row.off { color: var(--m-sub); }
+.mx-seen-sheet .m-btn { margin-top: 12px; }
+.mx-lock { margin-top: 10px; }
+.x-compose textarea::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

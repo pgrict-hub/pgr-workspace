@@ -1,0 +1,33 @@
+/* PGR-WORKSPACE v4.0.6 — Leave / Travel print additions: state watermark, native Travel Order, toolbar state. */
+.wf-watermark{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;pointer-events:none;
+  font:900 30pt/1.1 Arial,Helvetica,sans-serif;letter-spacing:1.4mm;text-align:center;color:rgba(190,30,30,.17);transform:rotate(-32deg);text-transform:uppercase;padding:0 12mm;overflow-wrap:anywhere}
+.print-toolbar .wf-final{color:#bff3d4;font-weight:700}
+.print-toolbar .wf-draft{color:#ffd9a8;font-weight:700}
+
+/* Travel Order — A4 portrait, native text so it stays sharp */
+.order-sheet{padding:14mm 16mm;color:#000;font-family:Arial,Helvetica,sans-serif}
+.order-page{width:178mm;margin:0 auto;font-size:10.5pt;line-height:1.35}
+.order-head{display:grid;grid-template-columns:22mm 1fr;align-items:center;gap:4mm;text-align:center;margin-bottom:5mm}
+.order-head>img{width:20mm;height:20mm;object-fit:contain}
+.order-head div{display:flex;flex-direction:column;font-size:10pt}
+.order-head strong{font-size:12pt;margin:.6mm 0}
+.order-head b{margin-top:1.5mm;font-size:10pt;letter-spacing:.3mm}
+.order-page h1{font-size:18pt;letter-spacing:1.2mm;text-align:center;margin:3mm 0 5mm}
+.order-meta{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:3mm;border:.3mm solid #111;padding:2.2mm 3mm;margin-bottom:4mm}
+.order-meta span{display:block;font-size:8pt;text-transform:uppercase;letter-spacing:.2mm;color:#444}
+.order-meta strong{font-size:11pt}
+.order-void{border:.5mm solid #b21f1f;color:#b21f1f;font-weight:700;padding:2mm 3mm;margin:0 0 4mm}
+.order-table{width:100%;border-collapse:collapse;margin-bottom:4mm}
+.order-table th,.order-table td{border:.25mm solid #111;padding:1.8mm 2.6mm;vertical-align:top;text-align:left;overflow-wrap:anywhere}
+.order-table th{width:34%;background:#f0f0f0;font-size:9.5pt}
+.order-clause{margin:0 0 9mm;text-align:justify}
+.order-sign{width:78mm;margin-left:auto;text-align:center}
+.order-approved{text-align:left;margin-bottom:1mm}
+.order-sigspace{height:20mm;display:flex;align-items:flex-end;justify-content:center;border-bottom:.3mm solid #111}
+.order-sigspace img{max-height:19mm;max-width:100%;object-fit:contain;mix-blend-mode:multiply}
+.order-sign strong{display:block;margin-top:1mm;font-size:11pt}
+.order-sign span{display:block;font-size:9.5pt}
+.order-foot{margin-top:12mm;border-top:.25mm solid #777;padding-top:2.5mm;font-size:8pt;line-height:1.35;color:#222}
+.order-foot div+div{margin-top:1.2mm}
+
+@media print{.wf-watermark{print-color-adjust:exact;-webkit-print-color-adjust:exact}}

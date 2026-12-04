@@ -1,0 +1,14 @@
+OG v3.76 — Birthday greeting on Home (desktop and phone), from HRMIS.
+Copy these files over your OG folder (connection.php is NOT included). Reload the dashboard; on the phone reopen the app.
+
+ - "Birthdays today" card at the top of Home, for everyone: name and office only. The celebrant sees "Happy Birthday, <first name>! 🎂" and gets one notification (Alerts + push) at/after 6:00 AM.
+ - Privacy: birth dates stay in HRMIS (read-only). OG never copies them, never shows a year or age, and the browser never receives them. Only active HRMIS employees. Feb 29 birthdays are greeted on Feb 28 in years without Feb 29.
+ - The celebrant can tap "Hide my birthday greeting": nobody sees their name and no notification is made. "Show it again" undoes it. The notification can also be switched off in the notification settings ("My birthday greeting").
+ - Database: OG creates dbo.OGB_OptOut by itself (database/030_og_birthdays.sql, only if OG says it cannot).
+ - WHERE THE BIRTH DATE IS: OG finds it by itself (a column named like BirthDate in dbo.UsersProfile, or in a table linked by PersonalInfoId).
+   If the card never appears, a Super Admin sees the reason in a small grey note on Home. Then add this to connection.php (names are examples):
+       'hrmis_birth_table'  => 'PersonalInfo',
+       'hrmis_birth_column' => 'BirthDate',
+       'hrmis_birth_key'    => 'PersonalInfoId',
+   To find the right names, run on the HRMIS database in SSMS:
+       SELECT TABLE_NAME, COLUMN_NAME, DATA_TYPE FROM INFORMATION_SCHEMA.COLUMNS WHERE COLUMN_NAME LIKE '%birth%' OR COLUMN_NAME = 'PersonalInfoId';

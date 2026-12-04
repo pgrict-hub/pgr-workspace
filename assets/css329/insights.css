@@ -1,0 +1,67 @@
+/* v3.29 — DMTS Insights (dm-insights), <og-dm-journey>, Today (today). Uses workspace.css tokens. */
+.dmi .db-tools select { min-height: 32px; }
+.dmi tr.on td { background: var(--accent-soft); }
+.dmi tr.dmi-sub td { background: var(--surface-2, transparent); font-size: 13px; }
+.dmi tr.dmi-sub td:first-child { padding-left: 28px; }
+.dmi .link { background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; font: inherit; }
+.dmi-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; margin-top: 8px; }
+.dmi-card { cursor: pointer; padding: 14px 16px; }
+.dmi-card:hover { border-color: var(--accent-line); }
+.dmi-card-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.dmi-sentence { font-size: 15px; line-height: 1.45; margin-bottom: 4px; }
+.dmi-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+.dmi-chips .chip, .dmi td .chip { background: var(--surface); cursor: pointer; margin: 2px 4px 2px 0; }
+.dmi-bounce { padding: 12px 16px; margin-top: 10px; }
+.dmi-returns { margin: 6px 0 0 18px; display: grid; gap: 8px; }
+.dmi-returns ul { margin: 4px 0 0 16px; list-style: disc; }
+.dmi-search { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.dmi-search input[type=search] { flex: 1 1 280px; min-height: 36px; }
+.dmi-drill { margin-top: 16px; padding: 12px 16px; }
+.dmi-two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 12px; }
+.dmi-two h3 { font-size: 14px; margin-bottom: 6px; }
+.dmi-digest .card { padding: 14px 16px; margin-top: 12px; }
+.dmi-print-only { display: none; }
+.ellipsis { max-width: 360px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* journey */
+.dmi-journey { display: grid; gap: 8px; }
+.dmi-j-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+.dmi-hops { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.dmi-hop { display: grid; grid-template-columns: minmax(90px, 160px) 1fr 80px; align-items: center; gap: 10px; padding: 4px 0; }
+.dmi-hop .dmi-hop-who { grid-column: 1 / -1; margin-top: -4px; }
+.dmi-hop-office { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dmi-hop-bar { height: 8px; border-radius: 4px; background: var(--border); overflow: hidden; }
+.dmi-hop-bar span { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+.dmi-hop.open .dmi-hop-bar span { background: var(--t-orange, #c26b00); }
+.dmi-hop.late .dmi-hop-office { color: var(--t-red, #b42318); }
+.dmi-hop-time { text-align: right; font-variant-numeric: tabular-nums; }
+.dmi-hop.expected { opacity: .65; }
+.dmi-hop.expected .dmi-hop-office { font-weight: 500; border-left: 2px dashed var(--border-strong); padding-left: 8px; }
+.dmi-transit { font-size: 12px; color: var(--text-3); padding-left: 8px; }
+.dmi-transit.now { color: var(--accent); }
+.dmi-journey.compact .dmi-hop { grid-template-columns: minmax(70px, 120px) 1fr 64px; padding: 2px 0; }
+
+/* today */
+.today-kpis .kpi { cursor: pointer; font: inherit; color: inherit; }
+.today-kpis .kpi.hot .kpi-value { color: var(--t-red, #b42318); }
+.today-kpis .kpi.on { border-color: var(--accent-line); background: var(--accent-soft); }
+.today-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.today-grid .card { padding: 14px 16px; }
+.today-list { list-style: none; margin: 6px 0 0; padding: 0; }
+.today-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 4px; border-bottom: 1px solid var(--border); cursor: pointer; }
+.today-list li:hover { background: var(--accent-soft); }
+.today-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.today-add { position: relative; margin-top: 8px; }
+.today-add input { width: 100%; }
+.today-found { list-style: none; margin: 4px 0 0; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; max-height: 200px; overflow: auto; }
+.today-found li { padding: 4px 0; }
+@media (max-width: 900px) { .today-grid, .dmi-two { grid-template-columns: 1fr; } }
+
+/* print: the weekly digest (Insights → Weekly digest → Print) */
+@media print {
+  .dmi .db-bar, .dmi .page-actions, .dmi .callout, .dmi .page-head p { display: none !important; }
+  .dmi-print-only { display: block; }
+  .dmi-digest .card { break-inside: avoid; border: 1px solid #999; }
+  .dmi-two { grid-template-columns: 1fr 1fr; }
+  .track-code { color: #000; }
+}

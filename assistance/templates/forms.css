@@ -1,0 +1,228 @@
+/* Generic A4 forms — replace per official template. */
+@page { size: A4; margin: 10mm 12mm 10mm; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f1f1ef; color: #111; font: 10pt/1.4 Arial, "Helvetica Neue", Helvetica, sans-serif; }
+.toolbar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding: 10px 20px; background: #fff; border-bottom: 1px solid #e5e5e3; font: 14px/1.4 ui-sans-serif, -apple-system, "Segoe UI", sans-serif; color: #37352f; }
+.toolbar button { margin-left: 12px; padding: 8px 14px; border: 0; border-radius: 6px; background: #1a5fb4; color: #fff; font: inherit; font-weight: 600; cursor: pointer; min-height: 40px; }
+.toolbar .hint { color: #787774; font-size: 13px; }
+.page { width: 210mm; min-height: 297mm; margin: 20px auto; padding: 14mm; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.06); position: relative; }
+.page-foot { position: absolute; left: 14mm; right: 14mm; bottom: 8mm; font: 7.5pt ui-sans-serif, sans-serif; color: #999; text-align: right; }
+.letterhead { display: flex; align-items: center; justify-content: center; gap: 14px; text-align: center; margin-bottom: 6mm; }
+.letterhead img { width: 18mm; height: 18mm; object-fit: contain; }
+.letterhead p { margin: 0; font-size: 10pt; }
+.letterhead .strong { font-weight: 700; font-size: 12pt; letter-spacing: .5px; }
+.form-title { text-align: center; font-size: 14pt; letter-spacing: 1px; margin: 0 0 5mm; }
+table { width: 100%; border-collapse: collapse; margin-bottom: 4mm; }
+.grid th, .grid td { border: 1px solid #333; padding: 4px 6px; vertical-align: top; text-align: left; }
+.grid th { background: #f3f3f3; font-weight: 700; font-size: 9pt; }
+.grid.head th { width: 20%; }
+.grid.compact th, .grid.compact td { padding: 2px 5px; font-size: 9pt; }
+.grid.tiny th, .grid.tiny td { padding: 2px 3px; font-size: 8pt; }
+.grid .num, .num { text-align: right; white-space: nowrap; }
+.center { text-align: center !important; }
+.right { text-align: right !important; }
+.left { text-align: left !important; }
+.strong { font-weight: 700; }
+.tall td, td.tall { height: 30mm; }
+.blank { min-width: 25mm; }
+.muted { color: #666; }
+.small { font-size: 9pt; }
+.memo th { text-align: left; width: 28mm; vertical-align: top; padding: 2px 0; }
+.memo td { padding: 2px 0; }
+hr { border: 0; border-top: 2px solid #333; margin: 3mm 0 5mm; }
+.body-text p { text-align: justify; margin: 0 0 4mm; }
+blockquote { margin: 0 0 4mm 8mm; padding-left: 4mm; border-left: 2px solid #999; }
+.signs { display: grid; gap: 8mm; margin-top: 8mm; page-break-inside: avoid; }
+.signs.one { grid-template-columns: 1fr; justify-items: end; }
+.signs.one .sign { width: 75mm; }
+.signs.two { grid-template-columns: 1fr 1fr; }
+.signs.three { grid-template-columns: 1fr 1fr 1fr; }
+.signs.boxed { gap: 0; margin-top: 0; }
+.signs.boxed > div { border: 1px solid #333; padding: 3mm; margin: -1px 0 4mm -1px; }
+.box-label { font-weight: 700; }
+.sign-label { font-weight: 700; margin-bottom: 12mm; }
+.sign-line { border-bottom: 1px solid #111; }
+.sign-name { text-align: center; font-weight: 700; text-transform: uppercase; margin-top: 1mm; }
+.sign-title { text-align: center; font-size: 9pt; }
+.sign-date { font-size: 8.5pt; color: #444; margin-top: 2mm; }
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .page { width: auto; min-height: auto; margin: 0; padding: 0; box-shadow: none; page-break-after: always; }
+  .page:last-of-type { page-break-after: auto; }
+  .page-foot { position: static; margin-top: 2mm; }
+}
+@media (max-width: 860px) { .page { width: auto; margin: 12px; padding: 16px; min-height: 0; } }
+
+/* ---------------------------------------------------------------- official forms (ObR, DV, PR) */
+.f-code { text-align: right; font-size: 8.5pt; color: #333; margin-bottom: 2mm; }
+.f-head { display: grid; grid-template-columns: 22mm 1fr 22mm; align-items: center; border: 1.2px solid #111; border-bottom: 0; padding: 2mm 4mm; }
+.f-seal { width: 19mm; height: 19mm; object-fit: contain; }
+.f-head-text { text-align: center; font-size: 10pt; line-height: 1.35; }
+.f-lgu { font-size: 13pt; font-weight: 700; letter-spacing: .3px; }
+.f-grid { width: 100%; border-collapse: collapse; margin: 0; table-layout: fixed; }
+.f-grid + .f-grid { margin-top: -1.2px; }
+.f-head + .f-grid, .f-title-plain + .f-fields + .f-grid { margin-top: 0; }
+.f-grid td, .f-grid th { border: 1.2px solid #111; padding: 1.4mm 2mm; vertical-align: middle; font-size: 9.5pt; text-align: left; font-weight: 400; overflow-wrap: anywhere; }
+.f-grid .f-lbl { font-weight: 700; background: #f2f2f2; }
+.f-title { text-align: center !important; font-size: 15pt !important; font-weight: 700 !important; letter-spacing: 1px; padding: 2.5mm 2mm !important; }
+.f-title-plain { border: 1.2px solid #111; border-top: 0; padding: 3mm 2mm 2mm; }
+.f-subtitle { font-size: 9pt; font-weight: 400; letter-spacing: 0; margin-top: .8mm; }
+.f-colhead th { text-align: center !important; font-weight: 700 !important; background: #f2f2f2; font-size: 9pt !important; }
+.f-body td { height: 72mm; }
+.f-body-dv td { height: 30mm; }
+.f-top { vertical-align: top !important; }
+.f-ref { margin-top: 2mm; font-size: 8.5pt; color: #444; overflow-wrap: normal; }
+.f-grid .num { text-align: right !important; font-variant-numeric: tabular-nums; }
+.f-nobreak { white-space: nowrap; }
+.f-words { font-size: 9pt !important; }
+.f-meta div { font-size: 9pt; line-height: 1.55; }
+.f-meta span, .f-inlbl { font-weight: 700; font-size: 9pt; margin-right: 1mm; }
+.f-certhead { font-weight: 700; font-size: 9.5pt; margin-bottom: 1.5mm; display: flex; align-items: center; gap: 2mm; }
+.f-box { display: inline-grid; place-items: center; width: 5mm; height: 5mm; border: 1.2px solid #111; font-size: 8.5pt; font-weight: 700; }
+.f-check { display: flex; gap: 2.5mm; align-items: flex-start; font-size: 9pt; margin: 1.2mm 0 1.2mm 1mm; }
+.f-tick { flex: 0 0 3.6mm; height: 3.6mm; border: 1px solid #111; margin-top: .4mm; }
+.f-cert p, .f-cert3 p { margin: 0; font-size: 9pt; line-height: 1.35; }
+.f-sigcell { padding: 0 !important; vertical-align: top !important; }
+.f-sig { width: 100%; border-collapse: collapse; margin: 0; }
+.f-sig th, .f-sig td { border: 0; border-bottom: 1px solid #111; padding: 1.3mm 2mm; font-size: 9pt; text-align: left; }
+.f-sig th { font-weight: 400; color: #333; border-right: 1px solid #111; }
+.f-sig tr:last-child th, .f-sig tr:last-child td { border-bottom: 0; }
+.f-sigline { height: 9mm; }
+.f-caption { font-size: 7.5pt; color: #444; text-align: center; margin-top: .6mm; }
+.f-signrow td { vertical-align: bottom !important; text-align: center !important; padding-top: 5mm !important; }
+.f-signrow-tall td { padding-top: 3mm !important; height: 30mm; }
+.f-signrow-tall .f-inlbl { text-align: left; margin-bottom: 12mm; }
+.f-signrow .f-inlbl { display: block; text-align: left; margin-bottom: 6mm; }
+.f-signame { font-weight: 700; font-size: 9.5pt; text-transform: uppercase; min-height: 4.5mm; }
+.f-sigline2 { border-top: 1px solid #111; margin: 0 4mm; padding-top: .6mm; font-size: 8pt; }
+.f-approved { font-size: 11pt !important; font-weight: 700; margin-top: 2mm !important; }
+.f-payment div:not(.f-certhead) { display: flex; gap: 2mm; font-size: 9pt; margin: 1.6mm 0; align-items: flex-end; }
+.f-payment span { width: 20mm; }
+.f-payment i { flex: 1; border-bottom: 1px solid #111; height: 3.5mm; }
+.f-entry td { height: 6mm; }
+.f-fields { width: 100%; border-collapse: collapse; margin: 3mm 0 3mm; border: 0; }
+.f-fields th, .f-fields td { border: 0; padding: 1.2mm 1mm; font-size: 9.5pt; text-align: left; font-weight: 400; }
+.f-fields th { white-space: nowrap; }
+.f-line { border-bottom: 1px solid #111 !important; }
+.f-items td { height: 5.2mm; padding-top: .6mm !important; padding-bottom: .6mm !important; font-size: 9pt !important; }
+.f-purpose { height: 14mm; vertical-align: top !important; }
+.upper { text-transform: uppercase; }
+
+.f-sig4 td, .f-sig4 th { font-size: 9pt !important; padding: 1.2mm 2mm !important; }
+.f-sig4 th { font-weight: 400 !important; color: #333; }
+.f-sig4 .f-sigline { height: 8mm; }
+.f-sig4 .f-pos { line-height: 1.25; }
+
+/* The DV has the most boxes: slightly tighter spacing so it stays on one A4 page. */
+.f-dv .f-head { padding: 1.5mm 4mm; }
+.f-dv .f-seal { width: 16mm; height: 16mm; }
+.f-dv .f-grid td, .f-dv .f-grid th { padding: 1mm 2mm; font-size: 9pt; }
+.f-dv .f-title { padding: 1.5mm 2mm !important; font-size: 14pt !important; }
+.f-dv .f-body-dv td { height: 16mm; }
+.f-dv .f-signrow td { padding-top: 6mm !important; padding-bottom: 1mm !important; }
+.f-dv .f-signrow .f-inlbl { margin-bottom: 6mm; }
+.f-dv .f-cert3 p { font-size: 8.5pt; }
+.f-dv .f-payment div:not(.f-certhead) { margin: 1mm 0; }
+.f-dv .f-entry td { height: 5mm; }
+.f-dv .f-approved { margin-top: 1mm !important; }
+.f-dv .f-signame { font-size: 8.8pt; letter-spacing: -.1px; }
+.f-dv .f-signrow .f-inlbl { margin-bottom: 4mm; }
+.f-dv .f-signrow td { padding-top: 5mm !important; }
+.f-dv ~ .page-foot, .f-dv + .page-foot { margin-top: 1mm; }
+.f-dv .f-code { margin-bottom: 1mm; }
+.f-dv .f-entry td { height: 4.5mm; }
+.f-dv .f-signrow td { padding-top: 4mm !important; }
+.f-dv .f-signrow .f-inlbl { margin-bottom: 3mm; }
+.f-dv .f-meta div { line-height: 1.4; }
+@media print { .page-foot { margin-top: 1mm !important; font-size: 7pt; } }
+
+/* ---- DV in the Office's original arrangement ---- */
+.dv .dv-head { position: relative; text-align: center !important; padding: 3mm 2mm 2mm 24mm !important; }
+.dv .dv-seal { position: absolute; left: 3mm; top: 50%; transform: translateY(-50%); width: 18mm; height: 18mm; object-fit: contain; }
+.dv .dv-title { font-size: 13.5pt; font-weight: 700; letter-spacing: .8px; }
+.dv .dv-lgu { font-size: 12.5pt; font-weight: 700; margin-top: 1mm; }
+.dv .dv-lgu-label { width: 62%; margin: .8mm auto 0; border-top: 1px solid #111; font-size: 8pt; font-style: italic; }
+.dv .dv-meta div { font-size: 9pt; line-height: 1.55; }
+.dv .dv-meta b { font-weight: 700; }
+.dv .dv-gap { height: 4mm; padding: 0 !important; }
+.dv .dv-lbl { font-size: 9.5pt; }
+.dv .dv-body td { height: 30mm; }
+.dv .f-certhead { margin-bottom: 1mm; }
+.dv .dv-certline { display: flex; gap: 2mm; align-items: flex-start; }
+.dv .dv-certline p { margin: 0; font-size: 8.8pt; line-height: 1.35; }
+.dv .dv-cert td, .dv .dv-pay td { border-bottom: 0; }
+.dv .f-signrow td { border-top: 0; }
+.dv .dv-fill { display: inline-block; min-width: 26mm; border-bottom: 1px solid #111; text-align: center; font-weight: 700; }
+.dv .dv-arrow-cell { border-right: 0 !important; vertical-align: middle !important; text-align: center !important; padding: 0 !important; }
+.dv .dv-payment { border-left: 0 !important; }
+.dv .dv-arrow { display: inline-block; position: relative; width: 7mm; height: 3.2mm; background: #111; margin-right: 3mm; }
+.dv .dv-arrow::after { content: ''; position: absolute; right: -3.6mm; top: 50%; transform: translateY(-50%); border-left: 3.8mm solid #111; border-top: 3.2mm solid transparent; border-bottom: 3.2mm solid transparent; }
+.dv .dv-payment div:not(.f-certhead) { display: flex; gap: 2mm; font-size: 9pt; margin: 1.6mm 0; align-items: flex-end; }
+.dv .dv-payment span { width: 20mm; }
+.dv .dv-payment i { flex: 1; border-bottom: 1px solid #111; height: 3.5mm; }
+.dv .dv-date { display: flex; gap: 2mm; justify-content: center; font-size: 8.5pt; margin-top: 1mm; }
+.dv .dv-date i { width: 30mm; border-bottom: 1px solid #111; }
+.dv .dv-pay .f-box { margin-top: 1mm; }
+
+/* ---- PR header fields in boxes (SF 59) ---- */
+.pr-fields td { vertical-align: top !important; padding: 1.5mm 2mm !important; }
+.pr-f { display: flex; gap: 1.5mm; align-items: flex-end; font-size: 9.5pt; margin: 1mm 0; }
+.pr-f span { white-space: nowrap; }
+.pr-f i { flex: 1; font-style: normal; border-bottom: 1px solid #111; min-height: 4.2mm; padding-left: 1mm; }
+.f-title-plain { padding: 3mm 2mm !important; }
+.dv .f-signrow .f-sigline2 { white-space: nowrap; font-size: 7.8pt; margin: 0 2mm; }
+.dv .f-signame { white-space: nowrap; font-size: 8.4pt; }
+.dv .dv-pay .f-certhead { white-space: nowrap; font-size: 9pt; }
+.dv .dv-fill { min-width: 22mm; }
+.f-box { flex: 0 0 auto; }
+.dv .dv-approve { display: flex; align-items: center; gap: 2mm; font-weight: 700; font-size: 10pt; }
+.dv .dv-approve .dv-fill { min-width: 30mm; }
+.dv .f-signame { font-size: 8.2pt; }
+
+/* ObR signature block: names and positions centred in their cells */
+.f-sig4 td { text-align: center !important; vertical-align: middle !important; }
+.f-sig4 .f-caption { text-align: center; }
+/* DV: section D (Local Chief Executive) wider so a long name fits on one line */
+.dv .f-signame { font-size: 8.8pt; }
+.dv .f-signrow .f-sigline2 { font-size: 7.2pt; margin: 0 1mm; }
+.dv .dv-arrow { margin-right: 4.5mm; width: 6mm; }
+
+/* ---------------------------------------------------------------- Market Scoping Checklist (2 pages) */
+.ms { font-size: 9.5pt; line-height: 1.28; }
+.ms .f-head { border: 0; padding: 0 0 1mm; }
+.ms-title { text-align: center; font-size: 13.5pt; font-weight: 700; letter-spacing: .4px; margin: 1mm 0 3mm; padding-bottom: 1.5mm; border-bottom: 1.2px solid #2f6ea5; }
+.ms-h { font-size: 10pt; font-weight: 700; margin: 3mm 0 1.2mm; display: flex; gap: 5mm; }
+.ms-h span:first-child { min-width: 5mm; }
+.ms-normal { font-weight: 400; }
+.ms-sub { font-weight: 400; }
+.ms-p { text-align: justify; margin: 0 0 1.8mm 10mm; line-height: 1.25; }
+.ms-kv { margin: 0 0 0 10mm; width: calc(100% - 10mm); }
+.ms-kv th, .ms-kv td { border: 1px solid #333; padding: .8mm 2mm; vertical-align: top; text-align: left; font-weight: 400; }
+.ms-kv th { width: 47%; }
+.ms-grid { margin: 0 0 2mm 10mm; width: calc(100% - 10mm); }
+.ms-grid th, .ms-grid td { border: 1px solid #333; padding: .8mm 1.8mm; vertical-align: top; text-align: left; }
+.ms-grid thead th { background: #f2f2f2; font-weight: 700; vertical-align: middle; }
+.ms-grid .c { text-align: center; }
+.ms-grid tbody td { height: 7mm; }
+.ms-box { display: inline-block; width: 3.4mm; height: 3.4mm; border: 1px solid #111; margin-top: .5mm; }
+.ms-line { border-bottom: 1px solid #111; width: 80%; margin-top: 4mm; }
+.ms-notes { margin: 0 0 0 10mm; font-size: 8.8pt; line-height: 1.22; }
+.ms-notes ol { margin: 1mm 0 0; padding-left: 9mm; }
+.ms-notes li { text-align: justify; font-style: italic; margin-bottom: 1mm; padding-left: 2mm; }
+.ms-results tbody td { height: 24mm; }
+.ms-param { display: flex; gap: 2mm; }
+.ms-param > span { min-width: 5mm; text-align: right; font-weight: 700; }
+.ms-signs { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin: 12mm 0 0 10mm; page-break-inside: avoid; }
+.ms-name { margin-top: 12mm; font-weight: 700; text-transform: uppercase; border-bottom: 1px solid #111; text-align: center; padding-bottom: .5mm; max-width: 75mm; }
+.ms-pos { text-align: center; font-size: 9.5pt; max-width: 75mm; }
+.ms .f-seal { width: 16mm; height: 16mm; }
+.ms .f-head-text { font-size: 9.5pt; line-height: 1.25; }
+.ms-results tbody td { font-size: 9.5pt; }
+.ms .f-code { display: none; }
+.ms-notes + .ms-h { margin-top: 5mm; }
+.ms-box { text-align: center; line-height: 3.2mm; font-size: 9pt; font-weight: 700; }
+.ms-line { min-height: 4.5mm; font-size: 9.5pt; }
+.ms-considered { vertical-align: middle !important; font-style: italic; }
+.ms-rec { font-size: 9.5pt; }

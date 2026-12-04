@@ -1,0 +1,41 @@
+/* PGR-WORKSPACE v3.29 — shared desktop pieces: notification highlight, red update counts, notification filters,
+   new-version bar, signed-in phones, quiet hours, sign-in history. */
+.og-flash { animation: og-flash 2.4s ease-out; border-radius: 10px; }
+@keyframes og-flash { 0%, 35% { background: var(--warn-soft, #fff4d6); box-shadow: 0 0 0 3px var(--warn, #c98a00); } 100% { background: transparent; box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .og-flash { animation: none; outline: 3px solid var(--warn, #c98a00); outline-offset: 2px; } }
+
+.count-badge.red { background: var(--danger, #c62828); color: #fff; border-radius: 9px; }
+.side-item .count-badge.red + .count-badge, .side-mod .count-badge.red + .count-badge { margin-left: 4px; }
+
+.mm-notif-filters { flex: 0 0 auto; min-height: max-content; display: flex; gap: 6px; padding: 8px 16px; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+.mm-notif-filters button { flex: 0 0 auto; white-space: nowrap; line-height: 1.4; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 12.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.mm-notif-filters button.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.mm-notif-filters button span { background: var(--danger, #c62828); color: #fff; border-radius: 8px; font-size: 10.5px; min-width: 16px; padding: 0 4px; text-align: center; }
+
+.og-update-bar { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 95; display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 14px; border-radius: 10px;
+  background: var(--ink); color: var(--on-accent); box-shadow: var(--shadow); max-width: calc(100vw - 32px); font-size: 13.5px; }
+.og-update-bar .btn.icon { color: inherit; }
+
+.phones-box .device-row, .history-box .hist-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); }
+.phones-box .device-row > div { flex: 1; min-width: 0; }
+.history-box .hist-row { justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; font-size: 13.5px; }
+.quiet-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.quiet-row input[type=time] { width: auto; }
+
+/* v3.58: the top bar never wraps. Middle crumbs shrink first, then the first crumb, the page name last; the date goes short, then away. */
+.topbar { container-type: inline-size; flex-wrap: nowrap; }
+.topbar .crumbs { flex: 0 1 auto; min-width: 0; flex-wrap: nowrap; overflow: hidden; }
+.topbar .crumbs > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.topbar .crumbs .sep { flex: none; overflow: visible; }
+.topbar .crumbs .c-mid { flex: 0 100 auto; }
+.topbar .crumbs .c-first { flex: 0 10 auto; }
+.topbar .crumbs .c-last { flex: 0 1 auto; min-width: 6ch; }
+.topbar .today { flex: none; white-space: nowrap; }
+.topbar .today .td-short { display: none; }
+@container (max-width: 980px) { .topbar .today .td-long { display: none; } .topbar .today .td-short { display: inline; } }
+@container (max-width: 760px) { .topbar .today { display: none; } }
+@container (max-width: 640px) { .topbar .crumbs .c-first, .topbar .crumbs .c-mid, .topbar .crumbs .sep { display: none; } }
+@container (min-width: 641px) { #app .topbar .crumbs > span:first-child, #app .topbar .crumbs .sep { display: block; } }
+
+/* v3.71: Donations · Returned — what the approver asked to fix */
+.ret-note { max-width: 380px; white-space: normal; font-size: 13px; line-height: 1.4; color: var(--text-2, #4b5565); }

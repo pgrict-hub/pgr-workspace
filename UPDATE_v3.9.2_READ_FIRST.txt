@@ -1,0 +1,51 @@
+OG Workspace — update v3.9.2: Job Orders screen fix + Email settings
+Cumulative (includes v3.7 → v3.9.1). Replaces the earlier zips.
+=========================================================================
+
+INSTALL
+1. Back up the OG folder. Copy the OG folder in this zip over it (keep connection.php).
+2. If you have NOT yet run database/004_og_joborders.sql, run it now in SSMS on the OG database (safe to run again).
+3. Ctrl+F5 on the dashboard. No other SQL, IIS, web.config or php.ini change.
+
+WHAT WAS WRONG WITH JOB ORDERS (white screen)
+- The Job Orders screens were placed inside the Facility Scheduler's page area, which only shows on Facility pages.
+  They now have their own page area (dashboard.php).
+- A duplicated name ("form") inside assets/joborders.js would have crashed New job order and Approve, and made
+  "Edit profile" save a new person. Fixed.
+- New safety net: if a page ever cannot be shown, you get a message with "Back to the feed" instead of a white page.
+- Tested here by loading the real dashboard in a simulated browser: v3.9.1 reproduced the empty page; v3.9.2 shows
+  Job orders, For approval, Personnel, DTR & AR and Settings.
+
+EMAIL — SETTING UP govromblon@gmail.com (about 10 minutes, once)
+A. In Gmail (any computer, signed in as govromblon@gmail.com):
+   1. Open https://myaccount.google.com/security
+   2. "How you sign in to Google" → 2-Step Verification → turn it ON (needs a mobile number for the code).
+   3. Open https://myaccount.google.com/apppasswords  (or search "App passwords" in the Google Account page).
+   4. App name: OG Workspace → Create. Copy the 16-letter password shown (it is shown only once).
+B. In OG Workspace (as Super Admin): Facility Scheduler → Settings → Email
+   1. Provider: Gmail (already selected). Gmail address: govromblon@gmail.com (pre-filled).
+   2. App password: paste the 16 letters (spaces do not matter).
+   3. Optional: "Replies go to" another office address; "Copy every email to (BCC)" for your records.
+   4. "Send a test to" your own email → Save and send test. Check that inbox, including Spam.
+   5. When it arrives: switch "Send emails" ON → Save email settings.
+C. If the test fails, the screen says why in plain words. The usual ones:
+   - "Gmail refused the sign-in" → the normal Gmail password was used, or 2-Step Verification is off.
+   - "could not reach smtp.gmail.com on port 587" → the office firewall blocks outgoing email; ask IT to allow
+     the web server (10.0.0.4) to connect to smtp.gmail.com port 587 (or 465).
+   setup_check.php also shows an "Email" section with these checks.
+
+NOTES
+- Turning email ON also turns on the email-confirmation step for public bookings (anti-spam).
+- If the Gmail password is ever changed, Google cancels all app passwords: create a new one and paste it again.
+- Gmail allows about 500 recipients a day — far more than the booking system needs.
+
+CHANGED IN 3.9.2
+dashboard.php            Job Orders gets its own page area; safety-net page
+assets/joborders.js      duplicate "form" removed
+app/mailer.php           settings from the workspace (encrypted password), Reply-To, BCC, plain-language errors, CA bundle, 10 s timeout
+vendor/cacert.pem        NEW — Mozilla CA list so PHP on Windows can verify Gmail's certificate
+app/facilities.php       save / test / outbox / retry; failures logged with the plain-language reason
+facilities/api.php       mail_save, mail_test, mail_retry, outbox
+assets/facilities.js     Email card (switch, Gmail preset, App Password guide, test, outbox, retry)
+setup_check.php          Email section reads the workspace settings
+assets/workspace.css, README.md, THIRD_PARTY_NOTICES.txt

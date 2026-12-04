@@ -1,0 +1,113 @@
+/* PGR-WORKSPACE v3.29 — Tasks (desktop): Updates tab, Waiting for, @mentions, attachments on comments, deep-link highlight.
+   Uses the tokens of tokens.css / workspace.css only. */
+
+/* red round badge: tasks with unseen updates */
+.tk-red-badge { min-width: 18px; height: 18px; padding: 0 5px; margin-left: 6px; border-radius: 9px; background: var(--danger); color: #fff;
+  font-size: 11px; font-weight: 700; line-height: 18px; display: inline-grid; place-items: center; font-variant-numeric: tabular-nums; }
+
+/* Updates list */
+.tk-upd { margin-top: 6px; }
+.tk-upd-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 10px; }
+.tk-upd-list { display: grid; gap: 6px; }
+.tk-upd-row { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-lg);
+  background: var(--surface); color: inherit; font: inherit; cursor: pointer; }
+.tk-upd-row:hover { border-color: var(--accent-line); }
+.tk-upd-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tk-upd-row.unseen { background: var(--accent-soft); border-color: var(--accent-line); }
+.tk-upd-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: transparent; }
+.tk-upd-dot.on { background: var(--danger); }
+.tk-upd-main { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.tk-upd-title { display: flex; align-items: center; gap: 8px; min-width: 0; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tk-upd-row.unseen .tk-upd-title { font-weight: 700; }
+.tk-upd-title .tag { flex-shrink: 0; }
+.tk-upd-what { font-size: 13px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tk-upd-row.unseen .tk-upd-what { color: inherit; }
+.tk-upd-side { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.tk-upd-at { font-size: 12px; color: var(--text-3); white-space: nowrap; }
+@media (max-width: 640px) { .tk-upd-row { flex-wrap: wrap; } .tk-upd-side { width: 100%; justify-content: flex-end; } }
+
+/* Waiting for */
+.tk-wait-chip { margin-left: 4px; }
+.tk-waiting { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0 4px; padding: 8px 12px; border-radius: var(--radius); background: var(--warn-soft); font-size: 13.5px; }
+.tk-waiting .og-icon { margin-top: 2px; flex-shrink: 0; }
+
+/* comments: @mentions and attachments */
+.tk-mention { color: var(--accent); font-weight: 600; }
+.tk-files { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; white-space: normal; }
+.tk-file { display: inline-flex; align-items: center; gap: 6px; max-width: 260px; padding: 4px 8px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+  color: inherit; font-size: 12.5px; text-decoration: none; }
+.tk-file span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tk-file:hover { border-color: var(--accent-line); }
+.tk-file.img { padding: 0; overflow: hidden; width: 96px; height: 72px; }
+.tk-file.img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tk-compose-box { position: relative; flex: 1; min-width: 0; display: flex; }
+.tk-compose-box textarea { flex: 1; min-height: 56px; resize: vertical; width: 100%; }
+.tk-mention-pop { position: absolute; left: 0; bottom: calc(100% + 4px); z-index: 30; min-width: 240px; max-width: 100%; max-height: 240px; overflow: auto; padding: 4px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow); display: grid; }
+.tk-mention-pop button { text-align: left; padding: 6px 10px; border: 0; border-radius: var(--radius); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.tk-mention-pop button.on, .tk-mention-pop button:hover { background: var(--accent-soft); }
+.tk-attach { align-self: flex-start; cursor: pointer; }
+.tk-attach.disabled { opacity: .45; pointer-events: none; }
+.tk-ups { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px 42px; }
+.tk-up { display: inline-flex; align-items: center; gap: 6px; max-width: 280px; padding: 3px 4px 3px 8px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); font-size: 12.5px; }
+.tk-up.err { border-color: var(--danger); color: var(--danger); }
+.tk-up-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tk-up button { border: 0; background: transparent; color: inherit; font-size: 15px; line-height: 1; padding: 0 4px; cursor: pointer; }
+
+/* deep link target (tk/<id>#c-12 …): flashed for a moment */
+.tk-flash { animation: tk-flash 2.4s ease-out; border-radius: var(--radius); }
+@keyframes tk-flash { 0%, 35% { box-shadow: 0 0 0 3px var(--accent-line); background-color: var(--accent-soft); } 100% { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .tk-flash { animation: none; box-shadow: 0 0 0 3px var(--accent-line); } }
+
+/* v3.54: task details panel reads as plain text; a field shows its box only on hover or focus (title already did) */
+.peek.tp .tp-desc { border: 1px solid transparent; background: transparent; border-radius: 8px; padding: 6px 8px; margin-left: -8px; width: calc(100% + 8px); resize: none; font-family: inherit; color: var(--text); min-height: 64px; }
+.peek.tp .tp-desc:hover, .peek.tp .tp-desc:focus { border-color: var(--border); background: var(--surface); }
+.peek.tp .tp-desc:not(:focus):placeholder-shown { color: var(--text-3); }
+.peek.tp .tp-fields input[type="date"] { border: 1px solid transparent; background: transparent; padding-left: 4px; margin-left: -4px; width: auto; cursor: pointer; }
+.peek.tp .tp-fields input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0; }
+.peek.tp .tp-fields input[type="date"]:hover, .peek.tp .tp-fields input[type="date"]:focus { border-color: var(--border); background: var(--surface); }
+.peek.tp .tp-fields input[type="date"]:hover::-webkit-calendar-picker-indicator, .peek.tp .tp-fields input[type="date"]:focus::-webkit-calendar-picker-indicator { opacity: 1; }
+/* add-a-sub-task: one quiet line; who / date / Add appear when you hover it, focus it or start typing */
+.peek.tp .tk-sub-add > input:first-child { border: 1px solid transparent; background: transparent; padding-left: 4px; margin-left: -4px; }
+.peek.tp .tk-sub-add:hover > input:first-child, .peek.tp .tk-sub-add:focus-within > input:first-child { border-color: var(--border); background: var(--surface); }
+.peek.tp .tk-sub-add:not(:hover):not(:focus-within):has(> input:first-child:placeholder-shown) > :not(input:first-child) { display: none; }
+
+/* ---------- v3.70: follow-up tasks from the Tracking System and Donations */
+.tk-sub-link { border: 0; background: none; padding: 0; font: inherit; color: var(--accent); text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); text-underline-offset: 2px; }
+.tk-sub-link:hover { text-decoration-color: currentColor; }
+.tk-sub.done .tk-sub-link { color: var(--text-3, #6b7587); }
+.tk-sub-auto { color: var(--success, #1e7b45); }
+.fu-modal { width: min(720px, calc(100vw - 32px)); max-width: calc(100vw - 32px); max-height: calc(100vh - 32px); box-sizing: border-box; display: flex; flex-direction: column; }
+.fu-modal *, .fu-modal *::before, .fu-modal *::after { box-sizing: border-box; }
+.fu-modal .modal-body { flex: 1 1 auto; min-height: 0; min-width: 0; overflow-x: hidden; overflow-y: auto; overflow-wrap: anywhere; }
+.fu-modal .modal-head, .fu-modal .modal-foot { flex: none; min-width: 0; }
+.fu-modal .modal-foot { flex-wrap: wrap; }
+.fu-modal input, .fu-modal .field { max-width: 100%; min-width: 0; }
+.fu-modal .fu-group, .fu-modal .fu-item, .fu-modal .fu-ghead { min-width: 0; max-width: 100%; }
+.fu-lead { margin: 0 0 12px; overflow-wrap: anywhere; }
+.fu-group { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; overflow: visible; }
+.fu-group.skip { opacity: .75; }
+.fu-ghead { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--border); background: var(--panel); border-radius: 10px 10px 0 0; flex-wrap: wrap; }
+.fu-ghead .avatar.q { background: var(--warn-soft, #fff1dc); color: var(--warn, #8a5200); }
+.fu-gname { flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; }
+.fu-pick { position: relative; flex: 1 1 200px; max-width: 260px; min-width: 0; }
+.fu-pick input { width: 100%; }
+.fu-hits { position: absolute; right: 0; top: calc(100% + 4px); z-index: 5; width: min(280px, 80vw); max-height: 260px; overflow: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 24px rgba(20, 30, 45, .18); padding: 4px; }
+.fu-hits button { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: none; padding: 6px 8px; border-radius: 8px; font: inherit; text-align: left; cursor: pointer; color: var(--text); }
+.fu-hits button:hover { background: var(--hover); }
+.fu-hits b { display: block; font-size: 13px; font-weight: 600; }
+.fu-hits small { display: block; color: var(--text-3, #6b7587); font-size: 11.5px; }
+.fu-item { display: flex; gap: 10px; align-items: flex-start; padding: 8px 12px; border-top: 1px solid var(--border); cursor: pointer; }
+.fu-item:first-of-type { border-top: 0; }
+.fu-item.off .fu-main { opacity: .6; }
+.fu-item input { margin-top: 3px; }
+.fu-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.fu-line { display: flex; flex-wrap: wrap; gap: 2px 8px; min-width: 0; }
+.fu-line b { flex: none; color: var(--accent); font-size: 13px; }
+.fu-label { min-width: 0; flex: 1; white-space: normal; overflow-wrap: anywhere; }
+.fu-warn { color: var(--warn, #8a5200); }
+.fu-row { display: flex; min-width: 0; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+.fu-row .field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.fu-note { flex: 1 1 220px; min-width: 0; }
+.fu-sum { flex: 1; }
+.dm-fu { color: var(--success, #1e7b45); display: flex; align-items: center; gap: 6px; }

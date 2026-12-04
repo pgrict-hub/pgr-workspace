@@ -1,0 +1,96 @@
+/* CSC leave form, A4 portrait. Travel retains its existing print.css layout. */
+.leave-sheet{padding:9mm 10mm;color:#000;font-family:Arial,Helvetica,sans-serif}
+.leave-page{width:190mm;margin:0 auto;font-size:9pt;line-height:1.15}
+.leave-header{height:25mm}
+.leave-form-meta{height:5mm;display:flex;justify-content:space-between;font-size:7.4pt;line-height:1.1}
+.leave-form-meta>span{font-style:italic;font-weight:700}
+.leave-agency{height:14mm;display:grid;grid-template-columns:25mm 1fr 35mm;align-items:center;gap:2mm;text-align:center;font-size:9pt}
+.leave-agency>img{width:13mm;height:13mm;object-fit:contain;justify-self:center}
+.leave-agency strong{display:block;font-size:10pt;margin:.6mm 0}
+.leave-agency>div>span{display:block}
+.leave-agency .leave-receipt{height:11mm;border:.2mm dashed #555;display:flex;align-items:center;justify-content:center;font-size:7.5pt;font-weight:400;color:#222}
+.leave-header h1{font-size:14pt;letter-spacing:.6mm;margin:1mm 0 0;text-align:center;line-height:5mm}
+.leave-form{border:.3mm solid #111}
+.leave-row{border-bottom:.25mm solid #111}
+.leave-cell{min-width:0;min-height:0;padding:1.5mm 2mm;position:relative}
+.leave-row>.leave-cell+.leave-cell{border-left:.25mm solid #111}
+.leave-label,.leave-cell h3{font-size:8.4pt;font-weight:700;line-height:1.15;margin:0 0 1mm}
+.leave-cell h3{min-height:3.2mm}
+.leave-band{height:5mm;display:flex;align-items:center;justify-content:center;margin:0;border-bottom:.25mm solid #111;background:#f0f0f0;font-size:9.3pt;letter-spacing:.25mm;font-weight:700}
+.leave-identity{height:17mm;display:grid;grid-template-columns:36% 64%}
+.leave-name-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5mm}
+.leave-name-label{display:block;text-align:center;font-size:8pt;margin-top:-.5mm;margin-bottom:.5mm}
+.leave-employment{height:13mm;display:grid;grid-template-columns:28% 48% 24%}
+.leave-value{display:block;min-width:0;height:5mm;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font-size:10pt;line-height:1.16;font-weight:600}
+.leave-value:empty::before{content:'\00a0'}
+.identity-value{height:9.5mm;text-align:center}
+.name-value{height:6mm;text-align:center}
+.leave-two-cols{display:grid;grid-template-columns:54% 46%}
+.leave-application{height:98mm}
+.leave-type-list{display:flex;flex-direction:column;gap:.12mm}
+.leave-type-option{display:grid;grid-template-columns:3mm minmax(0,1fr);gap:1.4mm;align-items:start}
+.leave-checkbox{width:3mm;height:3mm;border:.3mm solid #111;flex:0 0 3mm;display:inline-flex;align-items:center;justify-content:center;font:700 8pt/1 Arial,Helvetica,sans-serif;margin-top:.1mm;color:#000;background:#fff}
+.leave-type-name{display:block;font-size:9pt;line-height:1.05}
+.leave-type-option small{display:block;font-size:6.6pt;line-height:1.12;margin-top:.3mm;color:#111}
+.leave-others{margin-top:1mm;font-size:8.5pt;display:grid;grid-template-columns:auto minmax(0,1fr);gap:1mm;align-items:center}
+.leave-others .leave-value{height:6mm;border-bottom:.2mm solid #444}
+.leave-detail-group{margin-bottom:1.5mm}
+.leave-detail-group h4{margin:0 0 .9mm;font-size:8.5pt;line-height:1.15;font-weight:700;font-style:italic}
+.leave-choice{display:flex;align-items:flex-start;gap:1.4mm;font-size:9pt;line-height:3.5mm;min-height:3.5mm}
+.leave-details .leave-choice+.leave-choice{margin-top:.5mm}
+.detail-value{margin-left:4.4mm;margin-bottom:.7mm;border-bottom:.2mm solid #777;height:5.2mm;font-size:9.7pt}
+.leave-detail-caption{display:block;font-size:8.5pt;margin-bottom:.4mm}
+.leave-duration{height:24mm}
+.leave-duration .leave-cell h3{font-size:8pt}
+.leave-duration .underlined{height:5mm;border-bottom:.2mm solid #444;width:90%;margin:0 auto;font-size:11pt}
+.centered{text-align:center}
+.inclusive-label{text-align:center;margin-top:1mm;margin-bottom:.5mm}
+.leave-commutation{display:flex;gap:5mm}
+.leave-signature{width:100%;text-align:center}
+.leave-signature-space{height:7mm;display:flex;align-items:center;justify-content:center}
+.leave-signature-space img{display:block;max-height:100%;max-width:55mm;object-fit:contain;mix-blend-mode:multiply}
+.leave-signature .signer-name{border-top:.2mm solid #111;height:4.3mm;padding-top:.3mm;font-size:9.5pt;font-weight:700}
+.leave-signature .signer-designation{height:4mm;font-size:8.7pt;font-weight:400;line-height:1.1}
+.leave-duration .leave-signature{position:absolute;left:3mm;right:3mm;bottom:1mm;width:auto}
+.leave-duration .leave-signature-space{height:6mm}
+.leave-duration .leave-signature .signer-name{height:4mm}
+.leave-duration .leave-signature .signer-designation{height:3.5mm;font-size:8.5pt}
+.leave-certification{height:46mm}
+.leave-asof{font-size:9pt;display:flex;justify-content:center;gap:2mm;margin:0 0 .7mm}
+.leave-asof span{min-width:30mm;text-align:center;border-bottom:.2mm solid #444;font-weight:600}
+.leave-credit-table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:8.5pt}
+.leave-credit-table th,.leave-credit-table td{border:.2mm solid #111;padding:.45mm .7mm;text-align:center;height:4.3mm;line-height:1.05}
+.leave-credit-table th{font-weight:400;font-size:8pt}
+.leave-other-credit{font-size:7.5pt;line-height:1.15;margin:.6mm 0 0;text-align:left}
+.leave-credit-table th:first-child{width:40%}
+.leave-credit-table td{font-size:9.5pt;font-weight:600;font-variant-numeric:tabular-nums}
+.leave-credit-table tbody tr:last-child>*{font-weight:700}
+.leave-certification .leave-signature{position:absolute;bottom:1mm;left:3mm;right:3mm;width:auto}
+.leave-certification .leave-signature-space{height:7mm}
+.recommendation-reason{height:14mm;margin-top:1mm;font-size:9.5pt;border-bottom:.2mm solid #777}
+.leave-decision{height:20mm;border-bottom:0}
+.leave-approved-days{font-size:9pt;line-height:4mm}
+.leave-approved-days>span{display:inline-block;min-width:12mm;margin-right:1mm;text-align:center;border-bottom:.2mm solid #555;font-size:10pt;font-weight:600}
+.leave-other-action{display:flex;align-items:flex-start;gap:1mm;font-size:8.5pt;margin-top:.5mm}
+.leave-other-action>span:first-child{white-space:nowrap}
+.leave-other-action .leave-value{flex:1;height:4.2mm;font-size:9.5pt}
+.final-reason{height:12.5mm;border-bottom:.2mm solid #555}
+.leave-final-signature{height:20mm;padding:0 20mm 1mm}
+.leave-final-signature .leave-signature-space{height:9mm}
+.leave-final-signature .signer-name{height:5mm;font-size:10.5pt}
+.leave-final-signature .signer-designation{height:4mm;font-size:10pt}
+.leave-sheet .print-reference{position:static;margin-top:1.2mm;font-size:7.5pt;color:#222;letter-spacing:.2mm;line-height:1.15}
+.continuation{padding:12mm 14mm;color:#000;font-size:10pt;line-height:1.4}
+.continuation h1{font-size:16pt;margin:6mm 0 3mm}
+.continuation h2{font-size:10pt;margin:4mm 0 1mm}
+.continuation .continuation-note{color:#222;margin-bottom:4mm}
+.continuation-reference{font-size:8pt}
+.continuation-body p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.print-error{max-width:210mm;margin:10px auto;padding:14px;border:2px solid #b42318;background:#fff2f0;color:#7a180e;font-size:14px}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  .leave-sheet{margin:0;break-inside:avoid;page-break-inside:avoid}
+  .print-error{display:none}
+  body.print-blocked .sheet{display:none!important}
+  body.print-blocked .print-error{display:block!important;border:0;margin:15mm}
+}

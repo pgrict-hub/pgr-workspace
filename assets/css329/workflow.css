@@ -1,0 +1,319 @@
+/* PGR-WORKSPACE v4.0.6 — Leave Request / Travel Request / approver assignments. Uses the tokens of tokens.css / workspace.css only. */
+.wf { max-width: 1100px; }
+.wf .grow { flex: 1; }
+.wf-back { margin: 0 0 10px; }
+.wf-lead { margin: 4px 0 10px; max-width: 760px; }
+.wf-seq { margin: 0 0 10px; }
+.wf-tools { margin: 0 0 10px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.wf-tools input[type=search] { flex: 1; min-width: 200px; max-width: 360px; }
+
+/* status counters */
+.wf-sum { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
+.wf-sum-i { display: grid; gap: 1px; min-width: 92px; padding: 8px 14px; text-align: left; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); color: inherit; font: inherit; cursor: pointer; }
+.wf-sum-i b { font-size: 20px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.wf-sum-i span { font-size: 12.5px; color: var(--text-2); }
+.wf-sum-i:hover { border-color: var(--accent-line); }
+.wf-sum-i.on { background: var(--accent-soft); border-color: var(--accent-line); }
+.wf-sum-i:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* request rows */
+.wf-list { display: grid; gap: 6px; }
+.wf-row { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 11px 14px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); color: inherit; font: inherit; cursor: pointer; }
+.wf-row:hover { border-color: var(--accent-line); }
+.wf-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.wf-row-main { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.wf-row-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wf-row-sum { overflow-wrap: anywhere; }
+.wf-row-when { flex-shrink: 0; text-align: right; }
+.wf-note { font-size: 13px; padding: 6px 10px; border-radius: var(--radius); background: var(--warn-soft); overflow-wrap: anywhere; }
+
+/* detail */
+.wf-dhead h1 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.wf-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.wf-steps { list-style: none; margin: 0 0 16px; padding: 0; display: flex; gap: 0; flex-wrap: wrap; counter-reset: s; }
+.wf-steps li { position: relative; flex: 1; min-width: 130px; display: grid; gap: 2px; padding: 0 12px 0 22px; }
+.wf-steps li::before { content: ''; position: absolute; left: 5px; top: 7px; right: 0; border-top: 2px solid var(--border); }
+.wf-steps li:first-child::before { left: 5px; }
+.wf-steps .wf-dot { position: absolute; left: 0; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--border); z-index: 1; }
+.wf-steps li b { font-size: 13.5px; padding-top: 14px; }
+.wf-steps li small { color: var(--text-2); font-size: 12px; }
+.wf-steps li.done .wf-dot { background: var(--accent); border-color: var(--accent); }
+.wf-steps li.done::before { border-top-color: var(--accent); }
+.wf-steps li.now .wf-dot { background: var(--surface); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.wf-steps li.now b { color: var(--accent); }
+.wf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.wf-wide { grid-column: 1 / -1; }
+.wf-card { padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); margin: 0 0 14px; }
+.wf-grid .wf-card { margin: 0; }
+.wf-card h2 { font-size: 15px; margin: 0 0 10px; }
+.wf-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.wf-card-head h2 { margin: 0; }
+.wf-kv { display: grid; grid-template-columns: minmax(120px, 34%) 1fr; gap: 6px 14px; margin: 0; }
+.wf-kv dt { color: var(--text-2); font-size: 13px; }
+.wf-kv dd { margin: 0; overflow-wrap: anywhere; }
+.wf-cert th:first-child, .wf-cert td:first-child { text-align: left; }
+.wf-bud + .wf-bud { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 8px; }
+.wf-files { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 6px; }
+.wf-files li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wf-files a { overflow-wrap: anywhere; }
+.wf-hist { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.wf-hist li { padding: 9px 0 9px 16px; border-left: 2px solid var(--border); position: relative; }
+.wf-hist li::before { content: ''; position: absolute; left: -5px; top: 15px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.wf-hist-top { display: flex; gap: 8px 12px; flex-wrap: wrap; align-items: baseline; }
+
+/* form */
+.wf-form .wf-card h2 .small { font-weight: 400; }
+.wf-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 14px; margin-bottom: 8px; }
+.wf-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
+.wf-two > div { display: grid; gap: 6px; align-content: start; }
+.wf-two input:not([type=checkbox]) { width: 100%; }
+.wf-form .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.wf-form .form-grid .span-2 { grid-column: 1 / -1; }
+.wf-form textarea { width: 100%; }
+.wf-up { display: flex; align-items: center; gap: 10px; margin: 4px 0; }
+.wf-bar { flex: 1; max-width: 240px; height: 6px; border-radius: 3px; background: var(--panel); overflow: hidden; }
+.wf-bar i { display: block; height: 100%; background: var(--accent); }
+.wf-up-pick { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+.wf-formbar { position: sticky; bottom: 0; display: flex; gap: 10px; align-items: center; padding: 12px 0; background: linear-gradient(to top, var(--bg, #fff) 70%, transparent); z-index: 2; }
+
+/* v4.1.1 travel form: the place lists (Province → City/Municipality → Barangay), the Travel Order sentence, the email note */
+.wf-place { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 10px 14px 12px; margin: 0; min-width: 0; position: relative; }
+.wf-place legend { padding: 0 6px; margin-left: -6px; font-weight: 600; font-size: 13px; }
+.wf-place-abroad { position: absolute; top: -2px; right: 12px; background: var(--surface); padding: 0 6px; font-size: 13px; }
+.wf-place-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 14px; }
+.wf-place-row.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wf-place-row select, .wf-place-row input { width: 100%; min-width: 0; }
+.wf-place-reads { margin: 8px 0 0; color: var(--text-2, inherit); }
+.wf-to-preview { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; }
+.wf-to-preview p { margin: 2px 0 0; font-family: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif; font-size: 15px; line-height: 1.55; max-width: 72ch; }
+.wf-delivery { display: flex; gap: 8px; align-items: center; margin: 0 0 4px; color: var(--text-2, inherit); }
+.wf-mailline { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0 0; }
+.wf-mailline > span { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.wf-sendnote { margin: 6px 0 0; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .wf-place-row, .wf-place-row.two { grid-template-columns: 1fr; }
+  .wf-place-abroad { position: static; padding: 0; margin: 0 0 8px; display: flex; }
+}
+
+/* decision / balances */
+.wf-extra { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 6px 0; }
+.wf-extra input { width: 100px; }
+.wf-extra-row { display: grid; grid-template-columns: minmax(130px, 1.4fr) minmax(90px, 1fr) minmax(120px, 1fr) minmax(120px, 1fr) 90px 28px; gap: 6px; align-items: center; margin: 6px 0; }
+.wf-extra-row input, .wf-extra-row select { width: 100%; min-width: 0; }
+
+/* signature */
+.wf-sig-now { display: flex; align-items: center; gap: 14px; margin: 10px 0; padding: 10px; border: 1px dashed var(--border); border-radius: var(--radius); background: #fff; }
+.wf-sig-now img { max-height: 80px; max-width: 220px; object-fit: contain; }
+.wf-sig-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+/* approver assignments */
+.wf-issues { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.wf-issues li { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: var(--radius); background: var(--warn-soft); }
+.wf-issues li.blocking { background: var(--t-red-bg); color: var(--t-red); }
+.wf-admin .faded td { opacity: .55; }
+/* v4.0.8: Add buttons first, offices that still need a head as one-click chips */
+.wf-start { border-color: var(--accent); }
+.wf-start .btn-row { margin-top: 8px; }
+.wf-start .btn-row .btn { white-space: normal; text-align: left; max-width: 100%; }
+.wf-start button.link, .wf-miss button.link { background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; font: inherit; text-decoration: underline; }
+.wf-miss { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+.wf-miss h3 { font-size: 13px; margin: 0 0 2px; }
+.wf-miss p { margin: 0 0 8px; }
+.wf-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.wf-chip { display: inline-flex; align-items: center; gap: 8px; padding: 4px 6px 4px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); cursor: pointer; font: inherit; font-size: 12px; color: inherit; }
+.wf-chip span { padding: 1px 8px; border-radius: 999px; background: var(--accent); color: var(--on-accent, #fff); font-size: 11px; }
+.wf-chip:hover { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft, rgba(26,95,180,.18)); }
+.wf-chip:focus-visible, .wf-start button.link:focus-visible, .wf-miss button.link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }   /* a real outline (not a shadow) so it still shows in forced-colours mode */
+
+@media (max-width: 820px) {
+  .wf-grid, .wf-two, .wf-form .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .wf-kv { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .wf-kv dd { margin-bottom: 8px; }
+  .wf-steps li { flex: 1 1 100%; padding-bottom: 8px; }
+  .wf-steps li::before { display: none; }
+  .wf-row { flex-wrap: wrap; }
+  .wf-row-when { text-align: left; }
+  .wf-extra-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .wf-actions { justify-content: flex-start; }
+  .wf-sum-i { flex: 1 1 calc(33% - 8px); min-width: 0; }
+}
+
+/* v4.0.9: the notes under the person lists (not listed, has not signed in yet) keep a little air between them */
+.wf-notes:empty { display: none; }
+.wf-notes p { margin: 6px 0 8px; }
+
+/* v4.1.0 — my leave credits on the Leave dashboard, the leave card, HR's monthly posting and the balance dialog */
+.wf-credits { margin: 0 0 18px; padding: 14px 16px 12px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--panel); }
+.wf-cr-head h2 { margin: 0 0 2px; font-size: 17px; }
+.wf-cr-head p { margin: 0 0 10px; }
+.wf-cr-earned { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.wf-cr-big, .wf-cr-pool, .wf-cr-events button { font: inherit; color: inherit; text-align: left; cursor: pointer; background: var(--surface); border: 1px solid var(--border); }
+.wf-cr-big { display: grid; gap: 2px; padding: 12px 14px; border-radius: var(--radius-lg); border-left: 4px solid var(--accent); }
+.wf-cr-name { font-weight: 600; font-size: 14px; }
+.wf-cr-fig b { font-size: 28px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.wf-cr-fig span { color: var(--text-2); }
+.wf-cr-subhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 14px 0 6px; }
+.wf-cr-subhead h3 { margin: 0; font-size: 14px; }
+.wf-cr-year { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.wf-cr-pool { display: grid; gap: 6px; align-content: start; padding: 10px 12px; border-radius: var(--radius); }
+.wf-pips { display: flex; gap: 3px; flex-wrap: wrap; }
+.wf-pips i { width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid var(--accent); background: var(--accent); }
+.wf-pips i.off { background: transparent; border-color: var(--border-strong); }
+.wf-pips i.half { background: linear-gradient(90deg, var(--accent) 50%, transparent 50%); }
+.wf-cr-events { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+.wf-cr-events button { display: grid; gap: 1px; width: 100%; padding: 7px 4px; border: 0; border-bottom: 1px solid var(--border); background: transparent; border-radius: 0; }
+.wf-cr-grant { color: var(--ok); }
+.wf-cr-big:hover, .wf-cr-pool:hover { border-color: var(--accent-line); }
+.wf-cr-events button:hover { background: var(--hover); }
+.wf-cr-big:focus-visible, .wf-cr-pool:focus-visible, .wf-cr-events button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.wf-avail { margin: 8px 0 0; padding-left: 18px; }
+.wf-warn-list { margin: 4px 0 6px; padding-left: 18px; }
+.wf-post-banner { align-items: center; margin: 0 0 10px; }
+.wf-post-banner > div { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.wf-bal th, .wf-bal td { white-space: nowrap; }
+.wf-post input { width: 88px; }
+.wf-card-tbl .nowrap { white-space: nowrap; }
+.wf-plus { color: var(--ok); }
+.wf-minus { color: var(--danger-text); }
+.wf-bf-group { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 8px 12px 10px; margin: 0 0 12px; min-width: 0; }
+.wf-bf-group legend { padding: 0 6px; font-weight: 600; font-size: 14px; }
+.wf-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+.wf-lc-type { max-width: 320px; }
+@media (max-width: 760px) { .wf-cr-year { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wf-cr-events { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .wf-cr-earned { grid-template-columns: 1fr; } .wf-credits { padding: 12px; } }
+
+/* v4.3.0 — group travel: the Travellers card, the Governor's Same-trip groups, the Travel Order history */
+.wf-tv-mode { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0 0 10px; }
+.wf-tv-self { margin: 4px 0 10px; }
+.wf-tv-pick { display: grid; gap: 6px; margin: 0 0 12px; }
+.wf-tv-pick input[type=search] { width: 100%; }
+.wf-tv-list { list-style: none; margin: 0; padding: 4px; max-height: 18rem; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.wf-tv-list li label { display: flex; align-items: baseline; gap: 8px; padding: 6px 8px; border-radius: var(--radius); cursor: pointer; }
+.wf-tv-list li label:hover { background: var(--hover); }
+.wf-tv-list li label .faint { margin-left: auto; text-align: right; }
+.wf-tv-none { padding: 8px; }
+.wf-tv-name { font-weight: 600; overflow-wrap: anywhere; }
+.wf-tv-chead { display: flex; align-items: baseline; gap: 10px; margin: 2px 0 4px; }
+.wf-tv-chead h3 { margin: 0; font-size: 14px; }
+.wf-tv-count { font-size: 13px; font-weight: 600; padding: 1px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.wf-tv-count.bad { background: var(--t-red-bg); color: var(--t-red); }
+.wf-tv-sel { margin: 0 0 6px; padding-left: 22px; }
+.wf-tv-sel li { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; padding: 6px 0; }
+.wf-tv-sel li + li { border-top: 1px solid var(--border); }
+.wf-tv-sel li .btn { margin-left: auto; }
+.wf-tv-sel li.removed .wf-tv-name { text-decoration: line-through; color: var(--text-2); font-weight: 400; }
+/* the same trip waiting at the Governor step: one block, ticked together */
+.wf-trip { display: grid; gap: 8px; padding: 10px 12px 12px; border: 1px solid var(--accent-line); border-left: 4px solid var(--accent); border-radius: var(--radius-lg); background: var(--accent-soft); }
+.wf-trip-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; }
+.wf-trip-title { min-width: 0; }
+.wf-trip-hint { display: block; margin-top: 2px; }
+.wf-trip-row { display: flex; align-items: center; gap: 8px; }
+.wf-trip-row .wf-row { flex: 1; min-width: 0; }
+.wf-trip-tick { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 40px; flex-shrink: 0; cursor: pointer; }
+.wf-trip-tick input { width: 18px; height: 18px; }
+.wf-trip-main { font-size: 11px; font-weight: 600; color: var(--accent); }
+.wf-tg-quote { margin: 10px 0; padding: 10px 14px; border-left: 3px solid var(--accent-line); background: var(--panel); border-radius: 0 var(--radius) var(--radius) 0; }
+.wf-to-hist { list-style: none; margin: 10px 0 0; padding: 0; }
+.wf-to-hist li { padding: 5px 0; border-top: 1px solid var(--border); overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .wf-tv-list li label { flex-wrap: wrap; }
+  .wf-tv-list li label .faint { margin-left: 26px; text-align: left; width: 100%; }
+  .wf-trip-row { align-items: flex-start; }
+  .wf-trip-head .btn { width: 100%; }
+}
+
+/* v4.8.1 - Itinerary of Travel in the travel request (one row per entry, as the Excel form) */
+.wf-it .wf-it-people{margin:6px 0 14px}
+.wf-it .wf-it-people input{width:100%;min-width:0}
+.wf-it-wrap{overflow-x:auto;border:1px solid var(--line,#dfe5ea);border-radius:10px}
+.wf-it-grid{width:100%;min-width:960px;border-collapse:collapse;table-layout:fixed;font-size:.88rem}
+.wf-it-grid th{font-size:.74rem;font-weight:600;color:var(--muted,#5d6d79);text-align:center;padding:6px 4px;background:var(--surface-2,#f5f7f9);border-bottom:1px solid var(--line,#dfe5ea);border-left:1px solid var(--line,#dfe5ea)}
+.wf-it-grid th:first-child{border-left:0}
+.wf-it-grid td{padding:3px;border-left:1px solid var(--line,#eef1f4);vertical-align:middle}
+.wf-it-grid td:first-child{border-left:0}
+.wf-it-grid tbody tr.dstart td{border-top:1px solid var(--line-strong,#c7d1d8)}
+.wf-it-grid tbody tr.out td{background:#fff4e5}
+.wf-it-grid input,.wf-it-grid select{width:100%;min-width:0;padding:6px 6px;font-size:.86rem}
+.wf-it-grid input.num,.wf-it-grid td.num,.wf-it-amount{text-align:right;font-variant-numeric:tabular-nums}
+.wf-it-grid td.wf-it-rtot{font-weight:600;padding-right:8px}
+.wf-it-grid tfoot th,.wf-it-grid tfoot td{padding:8px;border-top:1px solid var(--line-strong,#c7d1d8);background:var(--surface-2,#f5f7f9);font-size:.86rem;color:inherit}
+.wf-it-grid tfoot th.right{text-align:right}
+.wf-it-grid .w-date{width:86px}.wf-it-grid .w-place{width:auto}.wf-it-grid .w-time{width:94px}.wf-it-grid .w-mode{width:116px}.wf-it-grid .w-amt{width:80px}.wf-it-grid .w-tot{width:86px}.wf-it-grid .w-x{width:34px}
+.wf-it-x{padding:4px 8px}
+.wf-it-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.wf-it-tools .warn-text{margin:0}
+.wf-it-sum{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:16px;margin-top:8px;font-variant-numeric:tabular-nums}
+.wf-it-grand b{font-size:1.05rem}
+.wf-it-amount{display:block;padding:8px 0;font-weight:600}
+.wf-it-table td,.wf-it-table th{white-space:normal}
+.wf-it-table .nowrap{white-space:nowrap}
+.wf-it-table tr.dstart td{border-top:1px solid var(--line-strong,#c7d1d8)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* v4.8.3 - the Itinerary of Travel in a request uses the full width */
+.wf-grid .wf-it-view{grid-column:1/-1}
+.wf-it-table{width:100%;table-layout:auto}
+.wf-it-table th,.wf-it-table td{vertical-align:top}
+.wf-it-table td:nth-child(2){min-width:220px}
+.wf-it-table td:nth-child(n+6),.wf-it-table th:nth-child(n+6){white-space:nowrap}
+
+/* v4.8.4 - the itinerary beside the Request card; reuse an earlier itinerary */
+.wf-grid.wf-grid-itin{grid-template-columns:minmax(260px,1fr) minmax(0,3fr);grid-auto-flow:row dense}
+.wf-grid.wf-grid-itin .wf-it-view{grid-column:2;grid-row:1 / span 4}
+@media (max-width:1100px){.wf-grid.wf-grid-itin{grid-template-columns:minmax(0,1fr)}.wf-grid.wf-grid-itin .wf-it-view{grid-column:auto;grid-row:auto}}
+.wf-it-reuse-q{width:100%;margin:4px 0 8px}
+.wf-it-reuse-list{list-style:none;margin:0 0 10px;padding:0;max-height:220px;overflow:auto;border:1px solid var(--line,#dfe5ea);border-radius:8px}
+.wf-it-reuse-list li{padding:8px 10px;border-bottom:1px solid var(--line,#eef1f4)}
+.wf-it-reuse-list li:last-child{border-bottom:0}
+.wf-it-reuse-list label{align-items:flex-start}
+.wf-it-reuse-prev{max-height:260px;overflow:auto;margin-bottom:8px}
+.wf-it-reuse-mode{display:flex;flex-wrap:wrap;gap:16px;margin:6px 0}
+.wf-grid-itin .wf-it-table{font-size:.84rem}
+.wf-grid-itin .wf-it-table th,.wf-grid-itin .wf-it-table td{padding:6px 6px}
+.wf-grid-itin .wf-it-table td:nth-child(2){min-width:150px}
+.wf-grid-itin .wf-it-table th:nth-child(n+6){white-space:normal}
+/* v4.9.7: the leave types HR grants fold away */
+.wf-cr-more > summary { cursor: pointer; list-style: none; padding: 8px 0; border-top: 1px solid var(--border); }
+.wf-cr-more > summary::-webkit-details-marker { display: none; }
+.wf-cr-more > summary h3::before { content: "\25B8"; display: inline-block; width: 1.1em; color: var(--text-3); transition: transform .15s; }
+.wf-cr-more[open] > summary h3::before { transform: rotate(90deg); }
+.wf-cr-more > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { .wf-cr-more > summary h3::before { transition: none; } }
+/* v4.9.11: a travel request with an itinerary fits the screen: the Request details in as many columns as fit,
+   then the itinerary across the full width. */
+.wf:has(.wf-grid-itin) { max-width: 1760px; }
+.wf-kv-i { display: contents; }
+.wf-grid.wf-grid-itin { grid-template-columns: minmax(0, 1fr); }
+.wf-grid.wf-grid-itin .wf-it-view { grid-column: auto; grid-row: auto; }
+.wf-grid-itin .wf-kv-req { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px 24px; }
+.wf-grid-itin .wf-kv-req .wf-kv-i { display: block; min-width: 0; }
+.wf-grid-itin .wf-kv-req dt { margin: 0 0 2px; }
+.wf-grid-itin .wf-kv-req dd { margin: 0; overflow-wrap: break-word; }
+.wf-grid-itin .wf-it-table { font-size: .875rem; }
+.wf-grid-itin .wf-it-table th, .wf-grid-itin .wf-it-table td { padding: 7px 8px; }
+.wf-grid-itin .wf-it-table th { white-space: nowrap; }
+.wf-grid-itin .wf-it-table td:nth-child(2) { min-width: 170px; }
+
+/* v4.14.0 - Department Heads: one row per office with Leave / Travel ticks and the approvers; Travel "Someone else" */
+.wf-heads .wf-tick { width: 64px; text-align: center; }
+.wf-heads .wf-tick input { width: 18px; height: 18px; cursor: pointer; accent-color: var(--accent); }
+.wf-heads .wf-tick input:disabled { cursor: default; }
+.wf-apv { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.wf-apv li.faded { opacity: .55; }
+.wf-also { color: var(--ok); margin-top: 2px; }
+.wf-kinds { border: 0; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.wf-kinds legend { padding: 0; margin-bottom: 4px; font-size: .8125rem; font-weight: 600; color: var(--text-2); }
+.wf-apv-edit { list-style: none; margin: 4px 0 8px; padding: 0; border: 1px solid var(--border); border-radius: var(--radius); }
+.wf-apv-edit li { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; padding: 7px 10px; }
+.wf-apv-edit li + li { border-top: 1px solid var(--border); }
+.wf-apv-edit .grow { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.wf-ot-chosen { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; padding: 10px 12px; margin: 0 0 12px; border: 1px solid var(--accent-line, var(--border)); border-radius: var(--radius); background: var(--accent-soft); }
+.wf-ot-chosen .btn { margin-left: auto; }
+.wf-ot-hit { display: flex; align-items: baseline; gap: 8px; width: 100%; padding: 6px 8px; border: 0; border-radius: var(--radius); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.wf-ot-hit:hover, .wf-ot-hit:focus-visible { background: var(--hover); }
+.wf-ot-hit .faint { margin-left: auto; text-align: right; }
+@media (max-width: 560px) {
+  .wf-ot-hit { flex-wrap: wrap; }
+  .wf-ot-hit .faint { margin-left: 0; text-align: left; width: 100%; }
+  .wf-heads .wf-tick { width: 52px; }
+}

@@ -1,0 +1,10 @@
+# Secrets: never in Git (each server keeps its own copy; the *.sample.php files show the shape)
+/connection.php
+/app/meet5_config.php
+# Logs, backups and anything generated
+*.log
+*.bak
+*.tmp
+/backup*/
+Thumbs.db
+desktop.ini

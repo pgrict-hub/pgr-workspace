@@ -1,0 +1,40 @@
+/* PGR-WORKSPACE v4.8.0 — Itinerary of Travel, A4 portrait (after PGR's Itinerary workbook). */
+.itin-sheet{padding:11mm 11mm 10mm;color:#000;font-family:Arial,Helvetica,sans-serif}
+.itin-page{font-size:8.6pt;line-height:1.25}
+.itin-agency{display:flex;flex-direction:column;align-items:center;font-size:9.5pt;margin-bottom:2.5mm}
+.itin-agency strong{font-size:10.5pt;margin:.4mm 0}
+.itin-info,.itin-table,.itin-sum{width:100%;border-collapse:collapse;table-layout:fixed}
+.itin-info td{border:.25mm solid #111;padding:1.2mm 1.8mm;vertical-align:top;overflow-wrap:anywhere}
+.itin-info .lbl{display:block;font-size:7.6pt;color:#222}
+.itin-info b{display:block;font-size:8.8pt;min-height:3.6mm}
+.itin-info .itin-title{font-size:13pt;font-weight:700;letter-spacing:.3mm;vertical-align:middle}
+.itin-table{margin-top:-.25mm}
+.itin-table th,.itin-table td{border:.25mm solid #111;padding:.9mm 1.1mm;overflow-wrap:anywhere}
+.itin-table th{overflow-wrap:normal;hyphens:manual}
+.itin-table th{font-size:7.4pt;font-weight:700;text-align:center;vertical-align:middle;background:#f2f2f2;line-height:1.15}
+.itin-table th small{font-weight:400}
+.itin-table td{font-size:8pt;vertical-align:top}
+.itin-table tbody td{border-top-color:#bbb;border-bottom-color:#bbb}
+.itin-table tbody tr.day-start td{border-top:.25mm solid #111}
+.itin-table tbody tr:last-child td{border-bottom:.25mm solid #111}
+.itin-table .c-date{font-weight:700;text-align:center}
+.itin-table .c-time{text-align:center;white-space:nowrap}
+.itin-table .c-mode{text-align:center}
+.itin-table .c-num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.itin-table .c-total{font-weight:700}
+.w-date{width:12mm}.w-place{width:40mm}.w-time{width:15mm}.w-mode{width:19mm}.w-num{width:17mm}.w-tot{width:19mm}
+.itin-sum td{border:.25mm solid #111;border-top:0;padding:1.2mm 1.1mm;font-weight:700}
+.itin-sum td:first-child{text-align:right;padding-right:3mm}
+.itin-sum td.c-num{width:19mm;text-align:right;font-variant-numeric:tabular-nums}
+.itin-signs{display:grid;grid-template-columns:1fr 1fr;border:.25mm solid #111;border-top:0}
+.itin-cert{padding:2mm 3mm;border-right:.25mm solid #111;display:flex;flex-direction:column;justify-content:space-between}
+.itin-cert p{margin:0 0 3mm;text-indent:6mm;text-align:justify}
+.itin-right{padding:2mm 3mm}
+.itin-lbl{font-size:8pt}
+.itin-sign{text-align:center;margin-bottom:2mm}
+.itin-sigspace{height:11mm;display:flex;align-items:flex-end;justify-content:center;border-bottom:.25mm solid #111;margin:0 6mm}
+.itin-sigspace img{max-height:11mm;max-width:100%;object-fit:contain;mix-blend-mode:multiply}
+.itin-sign strong{display:block;margin-top:.8mm;font-size:8.8pt;min-height:3.6mm}
+.itin-sign span{display:block;font-size:8pt;min-height:3.2mm}
+.itin-note{margin:2mm 0 0;font-size:6.8pt;color:#444}
+.itin-cont{font-size:7.6pt;color:#333;margin:0 0 1.5mm}

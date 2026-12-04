@@ -1,0 +1,60 @@
+/* PGR-WORKSPACE v4.4.2 - one card, one padding, one control height. Loaded LAST (after access.css) so it only refines what the other sheets set. */
+
+/* 1. Cards: the shared .section card (marmol.css) has a border and rounded corners but no padding of its own, so text and pictures touched the border */
+.section { padding: 16px 20px; }
+.section > .section-head:first-child { margin-bottom: 12px; padding-bottom: 10px; }
+.sig-box .section-head + .sig-part { border-top: 0; margin-top: 0; padding-top: 0; }     /* one rule under the title, not two */
+.sig-part + .sig-part { margin-top: 18px; padding-top: 18px; }
+.sig-part h3 { margin-bottom: 6px; }
+
+/* 2. My Profile: one column, every block a card of the same width, one gap between cards */
+section.profile-page { max-width: 760px; }
+section.profile-page > * + * { margin-top: 16px; }
+section.profile-page > .prefs, section.profile-page > .pf-card, section.profile-page > .section {
+  max-width: none; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px 20px; }
+.profile-page .section-head { margin: 0 0 12px; padding-bottom: 10px; }
+.photo-block { gap: 20px; padding: 18px 20px; }
+.pf-card .dl { margin-top: 0; grid-template-columns: 170px minmax(0, 1fr); gap: 10px 16px; }
+.pf-card > p.small:last-child { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--border); }
+.prefs.notif-prefs { gap: 16px; }
+.notif-prefs > .field { padding-top: 16px; border-top: 1px solid var(--border); }
+.notif-prefs > .section-head { margin: 0; }
+.pf-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+.pf-checks > span:first-child { grid-column: 1 / -1; margin-bottom: 4px; }
+
+/* 3. Buttons: one height, one gap; secondary = outlined, destructive = outlined red (not a solid red block), same look in every row */
+.profile-page .btn, .sig-box .btn { min-height: var(--tap); padding: 0 14px; font-size: 13.5px; }
+.profile-page .btn.ghost, .profile-page .btn.text, .sig-box .btn.ghost, .sig-box .btn.text { background: var(--surface); border-color: var(--border-strong); color: var(--text); }
+.profile-page .btn.ghost:hover:not(:disabled), .profile-page .btn.text:hover:not(:disabled), .sig-box .btn.ghost:hover:not(:disabled) { background: var(--hover); border-color: var(--border-strong); }
+.profile-page .btn.danger, .sig-box .btn.danger { background: var(--surface); border-color: #edb8b3; color: var(--danger); box-shadow: none; }
+.profile-page .btn.danger:hover:not(:disabled), .sig-box .btn.danger:hover:not(:disabled) { background: var(--danger-soft); border-color: #edb8b3; }
+.profile-page .btn:disabled, .sig-box .btn:disabled { opacity: .55; }
+.profile-page .btn-row, .sig-box .btn-row, .wf-sig-actions { gap: 8px 10px; margin-top: 12px; align-items: center; }
+.profile-page .section-head .btn { margin: 0; }
+.device-row { padding: 10px 0; }
+.device-row .btn { min-width: 92px; }
+.quiet-row { gap: 10px; margin-top: 8px; }
+.quiet-row input[type=time] { box-sizing: border-box; height: var(--tap); min-height: 0; padding: 0 9px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); }
+.history-box .btn.text { justify-self: start; margin-top: 10px; }
+.hist-row > span:last-child { font-variant-numeric: tabular-nums; }
+
+/* 4. Certificate form: the file picker looks like the other fields */
+.sig-cert-form { max-width: 460px; gap: 14px; }
+.sig-cert-form input[type=file] { width: 100%; min-height: var(--tap); padding: 3px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); font-size: 13.5px; }
+.sig-cert-form input[type=file]::file-selector-button { min-height: calc(var(--tap) - 8px); margin-right: 10px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: 4px; background: var(--hover); color: var(--text); font: inherit; font-weight: 500; cursor: pointer; }
+
+/* 5. Outgoing email (same card): fields start at the top of their cell; a hint is a hint; the buttons sit on the field's line */
+.form-grid > label.field { align-content: start; }
+.field > .hint:first-child { font-weight: 400; color: var(--text-3); font-size: var(--fs-xs); }
+.form-grid > .btn-row { align-self: end; margin: 0; }
+.section .btn-row .btn:not(.sm) { min-height: var(--tap); }
+
+@media (max-width: 640px) {
+  .section, section.profile-page > .prefs, section.profile-page > .pf-card, section.profile-page > .section { padding: 14px; }
+  .pf-checks { grid-template-columns: 1fr; }
+  .pf-card .dl { grid-template-columns: 1fr; gap: 2px; }
+  .pf-card .dl dd { margin-bottom: 10px; }
+  .photo-block { align-items: flex-start; }
+}
+.profile-page .segmented { justify-self: start; max-width: 100%; }
+.profile-page input:not([type=checkbox]):not([type=radio]):not([type=file]), .section input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=time]) { height: var(--tap); min-height: 0; padding-top: 0; padding-bottom: 0; }

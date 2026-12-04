@@ -1,0 +1,7 @@
+# Minimal OpenSSL settings for PHP on Windows: lets OG make the P-256 keys used by phone notifications.
+# This folder is hidden from the web by web.config.
+openssl_conf = openssl_init
+[openssl_init]
+[ req ]
+distinguished_name = req_dn
+[ req_dn ]

@@ -1,0 +1,141 @@
+/* PGR-WORKSPACE v4.0 — access rights (Users & Access Rights editor, Administration overview). Uses the shared tokens only. */
+
+/* Super User → Administration → management rights: the dependency is drawn as a rail, so it is clear that
+   Administration lives inside Super User and the rights live inside Administration. */
+.acc-box { margin-top: 12px; gap: 6px; }
+.acc-box legend { font-weight: 600; padding: 0 4px; }
+.acc-dep { margin: 2px 0 2px 9px; padding: 2px 0 2px 16px; border-left: 2px solid var(--accent); display: grid; gap: 2px; }
+.acc-dep.off { border-left-color: var(--border-strong); }
+.acc-dep.off > .check { color: var(--text-3); }
+.acc-rights { margin: 4px 0 2px 2px; padding: 8px 0 2px 14px; border-left: 2px dotted var(--border-strong); display: grid; gap: 2px; }
+
+/* module access: name · Default/On/Off · result */
+.acc-mods { display: grid; gap: 0; border-top: 1px solid var(--border); margin-top: 6px; }
+.acc-mod { display: grid; grid-template-columns: minmax(0, 1fr) auto 118px; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.acc-mod-name { display: grid; gap: 1px; min-width: 0; }
+.acc-mod-name .small { line-height: 1.35; }
+.segmented.sm button { min-height: 30px; padding: 0 10px; font-size: var(--fs-sm); }
+.acc-eff { font-size: var(--fs-sm); font-weight: 600; display: block; line-height: 1.35; }
+.acc-eff::before { content: ''; width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; vertical-align: middle; }
+.acc-eff.yes { color: var(--t-green); }
+.acc-eff.yes::before { background: var(--t-green); }
+.acc-eff.no { color: var(--t-red); }
+.acc-eff.no::before { background: var(--t-red); }
+.acc-eff .small { font-weight: 400; display: block; padding-left: 14px; }
+
+.acc-ids { grid-template-columns: 150px minmax(0, 1fr); margin-top: 4px; font-size: var(--fs-sm); }
+.acc-link { margin-top: 10px; padding: 12px; background: var(--panel); border-radius: 8px; display: grid; gap: 8px; }
+.acc-found { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: var(--fs-sm); }
+.acc-cell .tag { margin-bottom: 2px; }
+
+/* Administration overview */
+.adm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 8px; }
+.adm-tile { display: flex; gap: 12px; align-items: flex-start; text-align: left; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); color: var(--text); }
+.adm-tile:hover { border-color: var(--accent); }
+.adm-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.adm-tile > span { display: grid; gap: 4px; }
+.adm-tile .og-icon { color: var(--accent); flex: none; margin-top: 2px; }
+.adm-rule { margin-top: 18px; max-width: 760px; }
+
+@media (max-width: 700px) {
+  .acc-mod { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .acc-ids { grid-template-columns: minmax(0, 1fr); }
+  .acc-found { flex-wrap: wrap; }
+}
+
+/* Today (v4.0): personal day first, then the management view for the management list */
+.today-section { margin: 28px 0 10px; font-size: 17px; font-weight: 650; color: var(--text); }
+
+/* v4.0.7 — the Administration hub (grouped shortcuts) and Signatory Management */
+.adm-group { margin-top: 22px; }
+.adm-gh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.adm-gh h2 { margin: 0; font-size: 1.05rem; }
+.adm-form { display: contents; }
+.adm-tile { width: 100%; font: inherit; cursor: pointer; text-decoration: none; position: relative; }
+a.adm-tile:hover { text-decoration: none; }
+.adm-tile .adm-x { position: absolute; top: 12px; right: 12px; margin: 0; color: var(--muted, #667); }
+.sig-box { margin-top: 22px; }
+.sig-part { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+.sig-part h3 { margin: 0 0 4px; font-size: 1rem; }
+.sig-file:focus-within { outline: 2px solid var(--focus, #1a5fb4); outline-offset: 2px; }   /* the real file input is visually hidden but reachable with Tab: its button shows the focus */
+.sig-cert { margin: 10px 0; }
+.sig-cert-form { display: grid; gap: 12px; max-width: 520px; margin-top: 10px; }
+.sig-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.sig-places { margin-top: 24px; }
+.sig-places.top { margin: 0 0 18px; padding: 14px 16px 16px; }   /* a card: the page's .section class has a border but no padding of its own */
+
+/* v4.0.7 — Signatory Management: the filter form in one row, removal buttons that do not shout */
+.sig-admin .filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 12px; margin: 12px 0 8px; }
+.sig-admin .filters .field { flex: 1 1 220px; margin: 0; }
+.sig-admin .filters .field:first-child { flex-basis: 300px; }
+.sig-admin .filters .btn { flex: none; }
+.sig-admin td.right .btn { margin: 2px 0 2px 6px; }
+@media (max-width: 700px) { .sig-admin td.right .btn { margin: 2px 6px 2px 0; } }
+@media (max-width: 700px) {   /* a phone: each person is a small card instead of a table that scrolls sideways */
+  .sig-admin .table-wrap { overflow: visible; border: 0; background: none; box-shadow: none; }
+  .sig-admin table.db, .sig-admin table.db tbody, .sig-admin table.db tr, .sig-admin table.db td { display: block; width: 100%; box-sizing: border-box; }
+  .sig-admin table.db thead { display: none; }
+  .sig-admin table.db tr { margin: 0 0 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+  .sig-admin table.db td { border: 0; padding: 4px 0; }
+  .sig-admin table.db td[data-label]::before { content: attr(data-label); display: block; font-size: .75rem; color: var(--text-3); text-transform: uppercase; letter-spacing: .04em; }
+  .sig-admin table.db td.right { padding-top: 8px; }
+}
+
+/* v4.5.0 — Administration → People without an office: a row per person on a desktop, a card per person on a phone */
+.po-page .po-banners { display: grid; gap: 10px; margin: 0 0 14px; }
+.po-page .po-empty { align-items: flex-start; }
+.po-page .po-empty p { margin: 4px 0 0; }
+.po-page .po-rule { margin: 0; }
+.po-page .po-tools { display: flex; flex-wrap: wrap; gap: 10px 12px; margin: 10px 0 6px; }
+.po-page .po-tools .field { flex: 1 1 280px; max-width: 460px; margin: 0; }
+.po-page .po-nomatch { padding: 16px 2px; color: var(--text-2); }
+table.db.po-table td { padding: 10px; vertical-align: top; }
+table.db.po-table .po-who { min-width: 230px; }
+.po-name { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.po-why { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.po-why .pill { height: auto; min-height: 20px; padding-top: 2px; padding-bottom: 2px; white-space: normal; }
+table.db.po-table .po-dept { min-width: 170px; max-width: 280px; overflow-wrap: anywhere; }
+.po-now .po-ab { display: block; }
+.po-now .pill { margin-top: 4px; }
+table.db.po-table .po-pick { min-width: 330px; }
+.po-pick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.po-pick-row select { flex: 1 1 200px; width: 200px; min-width: 0; }   /* a definite width: the longest office name must not widen the column */
+.po-pick-row .btn { flex: none; }
+.po-msg { margin: 6px 0 0; color: var(--t-red); }
+@media (max-width: 700px) {   /* a phone: each person is a card instead of a table that scrolls sideways; every control is 44 px high */
+  .po-page .table-wrap { overflow: visible; }
+  table.db.po-table, table.db.po-table tbody, table.db.po-table td { display: block; width: 100%; box-sizing: border-box; }
+  table.db.po-table thead { display: none; }
+  table.db.po-table tr { display: grid; box-sizing: border-box; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 12px; margin: 0 0 12px; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+  table.db.po-table .po-who, table.db.po-table .po-dept, table.db.po-table .po-pick { grid-column: 1 / -1; }   /* the Tracking System office and the office now share a line */
+  table.db.po-table td { min-width: 0; max-width: none; padding: 6px 0; border: 0; }
+  table.db.po-table td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 1px; font-size: var(--fs-xs); font-weight: 400; color: var(--text-3); }
+  table.db.po-table .po-who { padding-top: 0; }
+  table.db.po-table .po-pick { padding-bottom: 0; }
+  .po-pick-row select { flex: 1 1 100%; }
+  .po-pick-row .btn { flex: 1 1 0; }
+  .po-page .btn, .po-page select, .po-page input[type=search] { min-height: 44px; }
+  .po-page .po-tools .field { max-width: none; }
+}
+/* v4.9.10: emailed sign-in code switch on the Administration page */
+.adm-otp .switch { max-width: 720px; margin-top: 8px; }
+.adm-otp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 10px; font-size: 13.5px; color: var(--text-2); }
+.adm-otp-row select { min-height: 34px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); padding: 0 8px; font: inherit; }
+.adm-otp .callout, .adm-otp .alert, .adm-otp > p { max-width: 720px; margin-top: 10px; }
+/* v4.9.12: Sign in as (impersonation) - the testing banner and the Administration search */
+.imp-banner { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap; min-height: 36px; padding: 6px 14px; background: #8F5600; color: #fff; font-size: 13.5px; }
+.imp-banner .og-icon { flex: none; width: 18px; height: 18px; }
+.imp-banner span { flex: 1; min-width: 180px; }
+.imp-banner b { font-weight: 700; }
+.imp-banner .imp-return { flex: none; background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.65); }
+.imp-banner .imp-return:hover { background: rgba(255,255,255,.28); }
+.main.has-imp .topbar { top: 36px; }
+.adm-imp .imp-search { position: relative; max-width: 480px; margin: 8px 0 10px; }
+.adm-imp .imp-search input { width: 100%; min-height: 38px; padding: 0 12px 0 34px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); font: inherit; font-size: 14px; }
+.adm-imp .imp-search input:focus { outline: 2px solid var(--focus); outline-offset: 1px; border-color: var(--accent); }
+.adm-imp .imp-search .og-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-3); width: 16px; height: 16px; }
+.adm-imp .imp-list { list-style: none; margin: 0; padding: 0; max-width: 720px; border: 1px solid var(--border); border-radius: var(--radius-lg, 12px); overflow: hidden; }
+.adm-imp .imp-list li { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--border); }
+.adm-imp .imp-list li:first-child { border-top: 0; }
+.adm-imp .imp-who { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.adm-imp .imp-who b { font-weight: 600; }

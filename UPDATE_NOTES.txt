@@ -1,0 +1,7 @@
+Deploy: extract these files into the existing OG application folder beside connection.php. Keep your existing connection.php. No IIS configuration changes.
+
+Assistance Requests now renders inside the dashboard with full available content width.
+
+Super Admin correction: open a released financial assistance request, choose Correct accidental release, confirm no money was actually released, enter the reason, and save. The request returns to Ready for release. Paid amount is reversed into unpaid obligations; original entries and correction remain in the audit history. This also reopens an accidentally released financial request already marked closed. In-kind releases are not covered by this correction.
+
+Validation: JavaScript syntax checked. PHP/MSSQL execution and database compatibility require verification on your server; this environment has no PHP or browser executable. Test the correction on a test record before using it on live records.
