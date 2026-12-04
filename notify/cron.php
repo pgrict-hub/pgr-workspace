@@ -23,9 +23,13 @@ try {
     try {   // v5.4.0 Meetings: reminders 15 minutes before each date, and the invitation email queue (app/meet5.php, database/081)
         if (is_file(dirname(__DIR__).'/app/meet5.php')) { require_once dirname(__DIR__).'/app/meet5.php'; $m = m5_cron(); $mt = ' · meetings mail sent '.$m['sent'].' failed '.$m['failed'].' reminders '.$m['reminders']; }
     } catch (Throwable $e) { error_log('OG cron meetings: '.$e->getMessage()); }
-    if (!push_ready()) { echo 'Notifications not installed.'.$tk.$mt; exit; }
+    $lc = '';
+    try {   // v5.5.0 Leave credits: +1.25 Vacation / +1.25 Sick Leave for every month that has ended, and the yearly credits in January (app/wf_credits.php)
+        if (is_file(dirname(__DIR__).'/app/wf_credits.php')) { require_once dirname(__DIR__).'/app/wf_credits.php'; wf_credits_ready(); $l = wf_post_auto(); $lc = ' · leave credits posted '.$l['posted'].($l['months'] ? ' ('.implode(', ', $l['months']).')' : ''); }
+    } catch (Throwable $e) { error_log('OG cron leave credits: '.$e->getMessage()); }
+    if (!push_ready()) { echo 'Notifications not installed.'.$tk.$mt.$lc; exit; }
     @set_time_limit(60);
     $t = notify_tick(true);
     $r = push_flush(40, 200);
-    echo 'OK reminders '.($t['made'] ?? 0).' · sent '.$r['sent'].' · failed '.$r['failed'].' · waiting '.$r['waiting'].$tk.$mt;
+    echo 'OK reminders '.($t['made'] ?? 0).' · sent '.$r['sent'].' · failed '.$r['failed'].' · waiting '.$r['waiting'].$tk.$mt.$lc;
 } catch (Throwable $e) { http_response_code(500); echo 'Error: '.($e instanceof OgError ? $e->getMessage() : 'see the PHP log'); }

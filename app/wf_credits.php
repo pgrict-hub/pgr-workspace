@@ -598,7 +598,7 @@ function wf_post_exceptions_save(array $actor, array $d, ?string $today = null):
     });
 }
 /** One employee's month: +earned VL and SL (Table III), then tardiness from VL (Table IV, never below zero). Inside the batch transaction. */
-function wf_post_one(string $emp, string $period, ?array $adj, string $actorId): bool {
+function wf_post_one(string $emp, string $period, ?array $adj, ?string $actorId): bool {   // v5.5.0: $actorId null = the automatic monthly run
     $c = wf_credit_get($emp, true);
     if (!$c || (int)$c['deleted'] || ($c['earned_through'] ?? null) === null || trim((string)$c['earned_through']) >= $period) return false;
     if (wf_one("SELECT TOP (1) id FROM dbo.portal_credit_ledger WHERE employee_id=? AND event='earned' AND period=?", [$emp, $period])) {   // already on the card (the month was moved back outside PGR-WORKSPACE): never twice
@@ -627,7 +627,10 @@ function wf_post_one(string $emp, string $period, ?array $adj, string $actorId):
  */
 function wf_post_run(array $actor, array $d, ?string $today = null): array {
     $today ??= wf_today(); $period = wf_post_check($actor, $d['period'] ?? '', $today);
-    $actorId = (string)$actor['id'];
+    return wf_post_batch($period, (string)$actor['id']);
+}
+/** v5.5.0: posts one batch (200 employees) of the month $period; $actorId null = the automatic monthly run (leave card: "Automatic"). */
+function wf_post_batch(string $period, ?string $actorId): array {
     if (!wf_one("SELECT period FROM dbo.portal_credit_periods WHERE kind='monthly' AND period=?", [$period])) {
         try { wf_exec("INSERT dbo.portal_credit_periods(kind, period, started_by) VALUES ('monthly', ?, ?)", [$period, $actorId]); } catch (OgError $e) { if (!wf_is_duplicate()) throw $e; }
     }
@@ -639,12 +642,41 @@ function wf_post_run(array $actor, array $d, ?string $today = null): array {
             $adj = $r['lwop_half'] !== null ? ['half'=>(int)$r['lwop_half'], 'minutes'=>(int)$r['minutes']] : null;
             if (wf_post_one((string)$r['employee_id'], $period, $adj, $actorId)) { $n++; if ($adj && ($adj['half'] || $adj['minutes'])) $x++; }
         }
-        if ($n) wf_audit($actorId, 'credits', 'post:'.$period, 'monthly', null, ['employees'=>$n, 'exceptions'=>$x]);
+        if ($n) wf_audit($actorId ?? 'system', 'credits', 'post:'.$period, 'monthly', null, ['employees'=>$n, 'exceptions'=>$x, 'automatic'=>$actorId === null]);
         return $n;
     });
     $remaining = wf_post_due_count($period);
     if ($remaining === 0) wf_exec("UPDATE dbo.portal_credit_periods SET done_at=SYSUTCDATETIME(), employees=? WHERE kind='monthly' AND period=? AND done_at IS NULL", [wf_post_posted_count($period), $period]);
     return ['period'=>$period, 'label'=>wf_month_label($period), 'posted'=>$posted, 'remaining'=>$remaining, 'done'=>$remaining === 0];
+}
+/**
+ * v5.5.0: the monthly +1.25 Vacation / +1.25 Sick Leave is posted AUTOMATICALLY - for every month that has ended, oldest first, for every
+ * active balance whose "earned through" month is behind (catching up several months when needed). HR's exceptions entered before a month is
+ * posted (days without pay, tardiness) are applied; later corrections are made in the balance dialog. Then this year's yearly credits
+ * (and the lapse of last year's). Called by notify/cron.php every 5 minutes and when Leave or Leave Credits is opened. Each month is posted
+ * once per employee (earned_through, the locked credit row and the unique ledger index), so overlapping runs are safe.
+ */
+function wf_post_auto(?string $today = null, int $maxBatches = 30): array {
+    $today ??= wf_today(); $months = []; $posted = 0;
+    for ($i = 0; $i < $maxBatches; $i++) {
+        $period = wf_due_period($today);
+        if ($period === null) break;
+        $r = wf_post_batch($period, null);
+        $posted += $r['posted'];
+        if (!in_array($period, $months, true)) $months[] = $period;
+        if ($r['posted'] === 0 && !$r['done'] && wf_due_period($today) === $period) break;   // nothing moved: never loop on the same month
+    }
+    $year = wf_year_open_batch(500, $today);
+    return ['posted'=>$posted, 'months'=>$months, 'year'=>$year];
+}
+/** v5.5.0: active employees with no leave balance yet (HR only), 20 a page; usp_Leave_NoBalanceList (database/082). */
+function wf_no_balance_list(array $actor, string $q, int $page): array {
+    if (!wf_can_manage_credits($actor)) og_fail('Only the HR Manager or HR staff assigned in Administration can see this list.', 403);
+    $q = trim($q); if (mb_strlen($q) > 60) og_fail('Search with fewer characters.');
+    $page = max(1, min(10000, $page));
+    $rows = wf_all('EXEC dbo.usp_Leave_NoBalanceList @Q=?, @Page=?, @PageSize=?', [$q, $page, 20]);
+    return ['total'=>(int)($rows[0]['total'] ?? 0), 'page'=>$page, 'page_size'=>20,
+        'rows'=>array_map(fn($r) => ['employee_id'=>(string)$r['employee_id'], 'name'=>(string)$r['full_name'], 'office'=>(string)$r['office_ab'], 'position'=>(string)($r['position'] ?? '')], $rows)];
 }
 /** For HR's banner: the month due and an interrupted posting (a started month that still has employees due). */
 function wf_post_status(string $today): array {

@@ -130,9 +130,9 @@ header('X-Robots-Tag: noindex, nofollow, noarchive'); require_once __DIR__.'/aut
 <button class="side-mod here" @click="toggleNav('approvals')" :aria-expanded="nav==='approvals'" title="Approvals"><og-icon name="check"></og-icon>Approvals<span class="count-badge" v-if="nav!=='approvals'&&apv.waiting">{{apv.waiting}}</span><og-icon name="down" class="sm chev"></og-icon></button>
 <div class="side-sub" v-show="nav==='approvals'">
 <button class="side-item" :class="{on:view==='wf-approvals'}" @click="go('wf-approvals')" title="Leave and travel requests waiting for your decision"><og-icon name="inbox"></og-icon>To decide<span class="count-badge" v-if="apv.waiting">{{apv.waiting}}</span></button>
-<button class="side-item" v-if="apv.leave||apv.hr" :class="{on:view==='apv-leave'}" @click="go('apv-leave')"><og-icon name="calendar"></og-icon>Leave requests</button>
+<button class="side-item" v-if="apv.leave" :class="{on:view==='apv-leave'}" @click="go('apv-leave')"><og-icon name="calendar"></og-icon>Leave requests</button>
 <button class="side-item" v-if="apv.travel" :class="{on:view==='apv-travel'}" @click="go('apv-travel')" title="Travel requests, including several trips approved together"><og-icon name="send"></og-icon>Travel requests</button>
-<button class="side-item" v-if="apv.hr" :class="{on:view==='apv-balances'}" @click="go('apv-balances')"><og-icon name="wallet"></og-icon>Leave balances</button>
+<button class="side-item" v-if="apv.hr" :class="{on:view==='apv-balances'}" @click="go('apv-balances')"><og-icon name="wallet"></og-icon>Leave Credits</button>
 </div>
 </div>
 <div class="side-group" v-if="contextModule==='itsupport'">

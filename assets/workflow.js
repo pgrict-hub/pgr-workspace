@@ -82,19 +82,22 @@ const TEMPLATE = `
 <div class="wf" :class="'wf-'+kind">
   <!-- ======================================================= LIST / DASHBOARD -->
   <section v-if="screen==='home'">
-    <div class="page-head"><div><div class="page-icon"><og-icon :name="kind==='leave'?'calendar':'send'"></og-icon></div>
-      <h1>{{mode==='approve'?(kind==='leave'?'Leave requests to decide':'Travel requests to decide'):(kind==='leave'?'Leave Request':'Travel Request')}}</h1>
-      <p v-if="kind==='leave'">File an application for leave and follow it through <strong>HR Manager → Department Head → Governor</strong>. The approved form can be printed from here.</p>
+    <div class="page-head"><div><div class="page-icon"><og-icon :name="creditsOnly?'wallet':(kind==='leave'?'calendar':'send')"></og-icon></div>
+      <h1>{{creditsOnly?'Leave Credits':mode==='approve'?(kind==='leave'?'Leave requests to decide':'Travel requests to decide'):(kind==='leave'?'Leave Request':'Travel Request')}}</h1>
+      <p v-if="creditsOnly">Every employee's leave balance and leave card. Each month's credits (+1.25 Vacation and +1.25 Sick Leave) and the yearly credits are added automatically. HR enters opening balances and corrections here; every change needs a reason and is kept on the leave card.</p>
+      <p v-else-if="kind==='leave'">File an application for leave and follow it through <strong>HR Manager → Department Head → Governor</strong>. The approved form can be printed from here.</p>
       <p v-else>Request authority to travel and follow it through <strong>Department Head → Budget Officer → Governor</strong>. The Travel Order can be printed once the Governor approves.</p></div>
       <div class="page-actions"><a class="btn" v-if="init&&init.can_administer" href="#wf-admin" @click.prevent="$emit('go','wf-admin')"><og-icon name="shield" class="sm"></og-icon>Approver assignments</a>
         <button class="btn primary" v-if="mode!=='approve'" @click="newForm" :disabled="!init"><og-icon name="plus" class="sm"></og-icon>New {{kind}} request</button></div></div>
-    <p class="wf-seq small muted"><strong>Approval sequence:</strong> {{sequence}}</p>
+    <p class="wf-seq small muted" v-if="!creditsOnly"><strong>Approval sequence:</strong> {{sequence}}</p>
+    <div class="callout warn" v-if="creditsOnly&&init&&!init.can_manage_credits"><og-icon name="alert"></og-icon><div>Only the HR Manager or HR staff assigned in Administration can use Leave Credits.</div></div>
     <div class="callout warn" v-if="problem"><og-icon name="alert"></og-icon><div>{{problem}}</div></div>
     <p class="small muted" v-if="mode!=='approve'&&isApprover&&init.approver.waiting">{{init.approver.waiting}} {{kind}} {{init.approver.waiting===1?'request is':'requests are'}} waiting for your decision in <a href="#wf-approvals" class="link" @click.prevent="$emit('go','wf-approvals')">Approvals</a>.</p>
     <div class="db-bar"><div class="db-tabs" role="tablist">
       <button class="db-tab" role="tab" v-if="mode!=='approve'" :aria-selected="tab==='mine'" :class="{on:tab==='mine'}" @click="setTab('mine')">My requests</button>
-      <button class="db-tab" role="tab" v-if="mode==='approve'&&isApprover" :aria-selected="tab==='queue'" :class="{on:tab==='queue'}" @click="setTab('queue')">To decide<span class="count-badge" v-if="init&&init.approver.waiting">{{init.approver.waiting}}</span></button>
-      <button class="db-tab" role="tab" v-if="mode==='approve'&&kind==='leave'&&init&&init.can_manage_credits" :aria-selected="tab==='balances'" :class="{on:tab==='balances'}" @click="setTab('balances')">Leave balances</button>
+      <button class="db-tab" role="tab" v-if="mode==='approve'&&isApprover&&!creditsOnly" :aria-selected="tab==='queue'" :class="{on:tab==='queue'}" @click="setTab('queue')">To decide<span class="count-badge" v-if="init&&init.approver.waiting">{{init.approver.waiting}}</span></button>
+      <button class="db-tab" role="tab" v-if="creditsOnly&&init&&init.can_manage_credits" :aria-selected="tab==='balances'" :class="{on:tab==='balances'}" @click="setTab('balances')">Balances</button>
+      <button class="db-tab" role="tab" v-if="creditsOnly&&init&&init.can_manage_credits" :aria-selected="tab==='nobal'" :class="{on:tab==='nobal'}" @click="setTab('nobal')">No balance yet<span class="count-badge" v-if="nob.total">{{nob.total}}</span></button>
       <button class="db-tab" role="tab" v-if="mode!=='approve'" :aria-selected="tab==='signature'" :class="{on:tab==='signature'}" @click="setTab('signature')">My eSignature</button></div></div>
 
     <!-- my requests -->
@@ -168,13 +171,14 @@ const TEMPLATE = `
 
     <!-- leave balances (HR Manager / HR staff) -->
     <template v-if="tab==='balances'">
+      <p class="small muted wf-lead" v-if="posting&&posting.automatic&&!posting.due">Monthly credits are added automatically. Every balance with an earned-through month is up to date through <b>{{monthLabel(posting.last_month)}}</b>; the next month is added on its first day.</p>
       <div class="callout wf-post-banner" v-if="posting&&posting.due"><og-icon name="calendar"></og-icon><div>
         <span v-if="posting.partial">Posting {{posting.due_label}} credits stopped after {{posting.partial.posted}} of {{posting.partial.total}} employees.</span>
         <span v-else><b>{{posting.due_label}}</b> credits are not posted yet: +1.25 Vacation and +1.25 Sick Leave for each employee.</span>
         <button type="button" class="btn sm primary" @click="openPosting">{{posting.partial?'Continue posting':'Post '+posting.due_label}}</button></div></div>
       <div class="callout warn" v-if="posting&&posting.missing"><og-icon name="alert"></og-icon><div><b>{{posting.missing}} balance{{posting.missing===1?' has':'s have'}} no “Earnings included up to” month yet</b>, so {{posting.missing===1?'it is':'they are'}} not posted monthly. Choose Edit on each row marked “Not set” and enter the last month already included in the figures.</div></div>
       <div class="callout" v-if="posting&&posting.year&&posting.year.first"><og-icon name="alert"></og-icon><div>The {{posting.year.year}} yearly credits (Forced 5, Special Privilege 3, Wellness 5, and Solo Parent 7 for those marked) were posted at full value when this update was installed. Correct anyone who already used some of them this year: choose Edit, change the figure and give the reason.</div></div>
-      <p class="small muted wf-lead" v-if="posting&&posting.year&&!posting.year.done">Yearly credits for {{posting.year.year}} (Forced, Special Privilege, Wellness, Solo Parent): {{posting.year.remaining}} balance{{posting.year.remaining===1?'':'s'}} still to post. They post as people open Leave.
+      <p class="small muted wf-lead" v-if="posting&&posting.year&&!posting.year.done">Yearly credits for {{posting.year.year}} (Forced, Special Privilege, Wellness, Solo Parent): {{posting.year.remaining}} balance{{posting.year.remaining===1?'':'s'}} still to post. They are added automatically within a few minutes.
         <button type="button" class="link small" @click="finishYear" :disabled="yearBusy">{{yearBusy?'Posting…':'Post them now'}}</button></p>
       <div class="callout warn" v-if="bal.waiting.length"><og-icon name="alert"></og-icon><div><b>{{bal.waiting.length}} request{{bal.waiting.length===1?'':'s'}} waiting for HR have no balance on file:</b>
         <span v-for="w in bal.waiting" :key="w.request_id"> <a href="#" @click.prevent="open(w.request_id)">{{w.name}}</a><button type="button" class="link small" @click="editBalance({employee_id:w.employee_id,name:w.name})"> (enter balance)</button>;</span></div></div>
@@ -183,9 +187,20 @@ const TEMPLATE = `
       <div class="table-wrap"><table class="db wf-bal"><thead><tr><th>Employee</th><th>Office</th><th class="right">Vacation</th><th class="right">Sick</th><th class="right" title="Mandatory/Forced Leave, this year">Forced</th><th class="right" title="Special Privilege Leave, this year">SPL</th><th class="right" title="Wellness Leave, this year">Wellness</th><th class="right" title="Solo Parent Leave, this year">Solo Parent</th><th>Earned through</th><th></th></tr></thead>
         <tbody><tr v-for="r in bal.rows" :key="r.employee_id" class="static"><td>{{r.name}}</td><td>{{r.office}}</td><td class="right num">{{num(r.vacation)}}</td><td class="right num">{{num(r.sick)}}</td>
           <td class="right num" v-for="k in ['fl','spl','wl','solo']" :key="k">{{r[k]===null?'—':num(r[k])}}</td><td>{{r.earned_through?monthLabel(r.earned_through):'Not set'}}</td>
-          <td class="right"><button class="btn sm" @click="editBalance(r)">Edit</button></td></tr></tbody></table></div>
+          <td class="right nowrap"><button class="btn sm ghost" @click="openCard('Vacation Leave', r.employee_id, r.name)">Leave card</button> <button class="btn sm" @click="editBalance(r)">Edit</button></td></tr></tbody></table></div>
       <p class="small faint" v-if="bal.rows.length">A dash means this year’s credit is not posted yet for that employee.</p>
       <p class="empty" v-if="!bal.busy&&!bal.rows.length">No balances on file{{bal.q?' for this search':''}}.</p>
+    </template>
+    <template v-if="tab==='nobal'">
+      <div class="db-tools wf-tools"><input type="search" v-model="nob.q" @input="nobSoon" placeholder="Search by name or office" aria-label="Search employees without a balance"></div>
+      <p class="small muted wf-lead">Active employees with no leave balance on file. Nothing is added to them each month until HR enters their opening balance and the month it is earned through.</p>
+      <div class="table-wrap"><table class="db"><thead><tr><th>Employee</th><th>Office</th><th>Position</th><th></th></tr></thead>
+        <tbody><tr v-for="r in nob.rows" :key="r.employee_id" class="static"><td>{{r.name}}</td><td>{{r.office}}</td><td>{{r.position}}</td>
+          <td class="right"><button class="btn sm primary" @click="editBalance({employee_id:r.employee_id,name:r.name})">Add balance</button></td></tr></tbody></table></div>
+      <div class="db-tools" v-if="nob.total>nob.page_size"><button class="btn sm" :disabled="nob.page<=1||nob.busy" @click="loadNoBal(nob.page-1)">Previous</button>
+        <span class="small muted">Page {{nob.page}} of {{Math.ceil(nob.total/nob.page_size)}}</span>
+        <button class="btn sm" :disabled="nob.page*nob.page_size>=nob.total||nob.busy" @click="loadNoBal(nob.page+1)">Next</button></div>
+      <p class="empty" v-if="!nob.busy&&!nob.rows.length">{{nob.q?'Nobody found for this search.':'Every active employee has a balance on file.'}}</p>
     </template>
 
     <!-- my eSignature -->
@@ -562,7 +577,7 @@ const TEMPLATE = `
           <div class="form-grid">
             <label class="field"><span>Vacation Leave (days) *</span><input v-model="bf.vacation" inputmode="decimal"></label>
             <label class="field"><span>Sick Leave (days) *</span><input v-model="bf.sick" inputmode="decimal"></label>
-            <label class="field"><span>Earnings included up to *</span><input type="month" v-model="bf.earned_through" :max="bf.last_month" placeholder="YYYY-MM"><span class="hint">The last month whose 1.25 days are already in these figures. Later months are added when HR posts them.</span></label>
+            <label class="field"><span>Earnings included up to *</span><input type="month" v-model="bf.earned_through" :max="bf.last_month" placeholder="YYYY-MM"><span class="hint">The last month whose 1.25 days are already in these figures. Later months are added automatically on the first day of the next month.</span></label>
             <label class="field"><span>Balance as of *</span><input type="date" v-model="bf.as_of"></label>
           </div></fieldset>
         <fieldset class="wf-bf-group"><legend>This year ({{bf.year}})</legend>
@@ -664,7 +679,7 @@ const component = {
   emits: ['toast', 'fail', 'go', 'changed', 'consumed'],
   data() {
     return {GROUPS, init:null, screen:'home', tab:'mine', busy:false, counts:{}, list:{rows:[], total:0, page:1, page_size:15, group:'all', q:'', busy:false}, queue:{rows:[], busy:false},
-      bal:{rows:[], q:'', busy:false, waiting:[]}, d:null, detailError:'', f:null, formError:'', files:[], ups:[], upKind:'itinerary', daysTouched:false, suggested:0,
+      bal:{rows:[], q:'', busy:false, waiting:[]}, nob:{rows:[], total:0, page:1, page_size:20, q:'', busy:false}, nobTimer:null, d:null, detailError:'', f:null, formError:'', files:[], ups:[], upKind:'itinerary', daysTouched:false, suggested:0,
       dec:null, bf:null, act:null, sigError:'', sigStamp:Date.now(), credit_types:[], timer:null, balTimer:null, bfTimer:null, serial:0,
       lc:null, pm:null, pmTimer:null, yearBusy:false, YEARLY_TYPES,
       places:{provinces:null, cities:{}, barangays:{}}, sending:false, sendNote:'', sendBad:false,
@@ -672,6 +687,7 @@ const component = {
       tv:{people:[], office:'', source:'', sub:false, q:'', busy:false, error:'', key:'', names:{}}, ot:{q:'', hits:[], busy:false, done:false, error:'', pick:null, seq:0}, tick:{key:'', ids:[]}, tg:null, itSign:null, itReuse:null};   // v4.3.0: the travellers of a group request; the Governor's ticks   // v4.2.0: the offices offered as Source of fund (loaded once per page)
   },
   computed: {
+    creditsOnly() { return this.mode === 'approve' && this.startTab === 'balances'; },   // v5.5.0: the Leave Credits card (HR): balances only
     sequence() { const l = (this.init && this.init.labels.stages) || {}; return CHAIN[this.kind].map(x => l[x] || x).join(' → '); },   // always shown (the page heading's own sentence is hidden in compact mode)
     isApprover() { return !!(this.init && this.init.approver.stages.length); },
     placesOk() { return !!(this.init && this.init.places_ok); },
@@ -1039,11 +1055,12 @@ const component = {
       try {
         this.init = await this.call('init', {quiet:true}); this.counts = this.init.counts; this.credit_types = this.init.credit_types || [];
         if (this.mode === 'approve') this.setTab(this.startTab === 'balances' && this.init.can_manage_credits ? 'balances' : 'queue');   // v4.7.2
+        if (this.creditsOnly && this.init.can_manage_credits) this.loadNoBal(1);   // v5.5.0: the count on the No balance yet tab
       else if (this.screen === 'home') await this.loadList(1);
       } catch (e) { this.$emit('fail', e); }
     },
     async refreshInit() { try { const i = await this.call('init', {quiet:true}); this.init = i; this.counts = i.counts; this.$emit('changed'); } catch (e) { /* keep what is shown */ } },
-    setTab(t) { this.tab = t; if (t === 'queue') this.loadQueue(); if (t === 'balances') this.loadBalances(); if (t === 'mine') this.loadList(this.list.page); },
+    setTab(t) { this.tab = t; if (t === 'queue') this.loadQueue(); if (t === 'balances') this.loadBalances(); if (t === 'nobal') this.loadNoBal(1); if (t === 'mine') this.loadList(this.list.page); },
     soon() { clearTimeout(this.timer); this.timer = setTimeout(() => this.loadList(1), 300); },
     async loadList(page) {
       const s = ++this.serial; this.list.busy = true;
@@ -1056,6 +1073,12 @@ const component = {
       try { const r = await this.call('credits', {params:{q:this.bal.q.trim(), page}, quiet:true}); this.bal.rows = r.rows; this.bal.waiting = r.waiting_without_balance || []; } catch (e) { this.$emit('fail', e); } finally { this.bal.busy = false; }
     },
     balSoon() { clearTimeout(this.balTimer); this.balTimer = setTimeout(() => this.loadBalances(1), 300); },
+    async loadNoBal(page = 1) {   // v5.5.0: active employees with no balance on file (HR)
+      const n = this.nob; n.busy = true;
+      try { const r = await this.call('no_balance', {params:{q:n.q.trim(), page}, quiet:true}); Object.assign(n, {rows:r.rows, total:r.total, page:r.page, page_size:r.page_size}); }
+      catch (e) { this.$emit('fail', e); } finally { n.busy = false; }
+    },
+    nobSoon() { clearTimeout(this.nobTimer); this.nobTimer = setTimeout(() => this.loadNoBal(1), 300); },
     /* ------------------------------------------------------------- detail */
     async open(id) {
       this.screen = 'detail'; this.d = null; this.detailError = ''; this.dec = null; this.act = null; this.sendNote = ''; this.sendBad = false;
@@ -1400,7 +1423,7 @@ const component = {
         const body = {vacation:b.vacation, sick:b.sick, as_of:b.as_of, earned_through:b.earned_through, solo_parent_until:b.solo_parent_until || '', yearly, remarks:b.remarks,
           additional:b.additional.map(a => ({id:a.id || '', type:a.type, name:a.name, reference:a.reference, valid_from:a.valid_from, valid_to:a.valid_to, balance:a.balance}))};
         if (b.employee_id) { body.employee_id = b.employee_id; if (b.version) body.version = b.version; } else body.person_key = b.person_key;
-        await this.call('credit_save', {method:'POST', body}); this.bf = null; this.loadBalances(1); this.refreshInit();
+        await this.call('credit_save', {method:'POST', body}); this.bf = null; this.loadBalances(1); if (this.creditsOnly) this.loadNoBal(this.nob.page); this.refreshInit();
       } catch (e) { b.error = e.message; } finally { b.busy = false; }
     },
   },

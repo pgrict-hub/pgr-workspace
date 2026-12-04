@@ -50,13 +50,14 @@ function wf_api_init(array $user, array $actor, string $kind): array {
         $out['delivery'] = wf_to_delivery_note($actor); // v4.1.1: where the Travel Order will be emailed (the applicant's own HRMIS address)
     }
     if ($kind === 'leave') {
-        // v4.1.0: this year's yearly credits are posted when Leave is opened (a batch at a time; no scheduled task). A failure never stops the page.
-        try { wf_year_open_batch(100); } catch (Throwable $e) { error_log('PGR yearly leave credits: '.get_class($e).' '.$e->getMessage()); }
+        // v5.5.0: the monthly +1.25 VL / SL of every ended month and this year's yearly credits are posted automatically (also by notify/cron.php).
+        // Leave's init is also read by every Workspace Home (the approver check), so this runs whenever people use Workspace. A failure never stops the page.
+        try { wf_post_auto(); } catch (Throwable $e) { error_log('PGR automatic leave credits: '.get_class($e).' '.$e->getMessage()); }
         $mine = wf_credit_get($me);
         $out['leave_types'] = WF_LEAVE_TYPES; $out['leave_details'] = WF_LEAVE_DETAILS; $out['credits'] = wf_credit_public($mine);
         $out['can_manage_credits'] = wf_can_manage_credits($actor); $out['credit_types'] = WF_ADDITIONAL_LEAVE_CREDITS;
         $out['my_credits'] = wf_credit_summary($mine, wf_today()); $out['leave_rules'] = WF_LEAVE_RULES;
-        if ($out['can_manage_credits']) $out['posting'] = wf_post_status(wf_today()) + ['year'=>wf_year_status(wf_today()), 'last_month'=>wf_last_ended_month(wf_today())];
+        if ($out['can_manage_credits']) $out['posting'] = wf_post_status(wf_today()) + ['year'=>wf_year_status(wf_today()), 'last_month'=>wf_last_ended_month(wf_today()), 'automatic'=>true];
     }
     return $out;
 }
@@ -97,6 +98,7 @@ function wf_api_handle(string $kind): never {
                 case 'credits': if ($kind !== 'leave') break; og_reply(wf_credit_list($actor, $data));
                 case 'credit': if ($kind !== 'leave') break; og_reply(wf_credit_one($actor, (string)($data['person'] ?? '')));
                 case 'credit_people': if ($kind !== 'leave') break; og_reply(wf_credit_people($actor, (string)($data['q'] ?? '')));
+                case 'no_balance': if ($kind !== 'leave') break; og_reply(wf_no_balance_list($actor, (string)($data['q'] ?? ''), (int)($data['page'] ?? 1)));   // v5.5.0 Leave Credits card (HR)
                 case 'ledger': {   // the leave card: your own, or (HR) anyone's
                     if ($kind !== 'leave') break;
                     $who = (string)($data['person'] ?? '');
